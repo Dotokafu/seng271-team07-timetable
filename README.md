@@ -27,7 +27,17 @@ To be added in a later version.
 
 
 ## Using the Application
-To be added in a later version.
+| Menu option | What it does |
+| --- | --- |
+| 1 | Load input data |
+| 2 | Generate timetable automatically |
+| 3 | View weekly timetable by year group |
+| 4 | View all scheduled sessions |
+| 5 | View unscheduled sessions and warnings |
+| 6 | Modify or remove an assignment |
+| 7 | Generate classroom request email |
+| 8 | Save timetable and reports to files |
+| 0 | Exit |
 
 ## Outputs
 To be added in a later version.
@@ -42,10 +52,12 @@ To be added in a later version.
     output/              Generated timetables and emails
 
 ## Versions
-To be added in a later version.
+| Version | Tag | Date | Summary |
+| --- | --- | --- | --- |
+| Code v1 | code-v1 | 08.11.2026 | Project skeleton and main menu |
 
 ## Known Limitations
-To be added in a later version.
+- Code v1 is a skeleton: the main menu runs, but options 1–8 only print "not implemented yet".
 
 ## Documents
 - SRS: docs/requirements/
