@@ -25,8 +25,8 @@ public abstract class InputReader {
 
     public abstract void read(Department department);
 
-    // Reads all lines from the file, skipping empty lines and comments (#).
-    // Does not terminate unexpectedly if the file is missing or unreadable.
+    // Parses slot expressions like "MONDAY:09-12|WEDNESDAY:13-15" or "None";
+    // returns null if the format is invalid.
     protected List<String> readLines() {
         List<String> lines = new ArrayList<>();
         File file = new File(filePath);
@@ -100,5 +100,63 @@ public abstract class InputReader {
         } else {
             warnings.add(fileName + ": " + message + " -> operation aborted");
         }
+    }
+
+    // Parses slot expressions like "MONDAY:09-12|WEDNESDAY:13-15" or "None";
+    // returns null if the format is invalid.
+    protected List<TimeSlot> parseSlots(String text, int lineNo) {
+        List<TimeSlot> slots = new ArrayList<>();
+        if (text == null || text.isEmpty() || text.equalsIgnoreCase("None")) {
+            return slots;
+        }
+
+        // Multiple ranges are separated by '|' as per SRS v2
+        String[] ranges = text.split("\\|");
+        for (String range : ranges) {
+            range = range.trim();
+            if (range.isEmpty())
+                continue;
+
+            // Format: DAY:START-END (e.g. FRIDAY:09-12)
+            String[] parts = range.split(":");
+            if (parts.length != 2) {
+                addWarning(lineNo, "invalid slot format \"" + range + "\"");
+                return null;
+            }
+
+            String dayStr = parts[0].trim().toUpperCase();
+            Day day;
+            try {
+                day = Day.valueOf(dayStr);
+            } catch (IllegalArgumentException e) {
+                addWarning(lineNo, "invalid day \"" + parts[0] + "\" in slot definition");
+                return null;
+            }
+
+            String[] hours = parts[1].split("-");
+            if (hours.length != 2) {
+                addWarning(lineNo, "invalid hour range \"" + parts[1] + "\"");
+                return null;
+            }
+
+            try {
+                int startHour = Integer.parseInt(hours[0].trim());
+                int endHour = Integer.parseInt(hours[1].trim());
+
+                if (startHour < 9 || endHour > 17 || startHour >= endHour) {
+                    addWarning(lineNo, "slot hours out of range (09-17) in \"" + range + "\"");
+                    return null;
+                }
+
+                for (int h = startHour; h < endHour; h++) {
+                    slots.add(new TimeSlot(day, h));
+                }
+            } catch (NumberFormatException e) {
+                addWarning(lineNo, "non-numeric hour in slot definition \"" + range + "\"");
+                return null;
+            }
+        }
+
+        return slots;
     }
 }
