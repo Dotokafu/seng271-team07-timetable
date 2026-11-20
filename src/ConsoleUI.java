@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 // Console menu interface for interacting with the timetable management system.
@@ -33,6 +35,11 @@ public class ConsoleUI {
         while (choice != 0) {
             printMenu();
             choice = readInt("Select an option: ", 0, 8);
+            if (choice == -1) {
+                // Invalid input message already printed by readInt; do not run switch
+                continue;
+            }
+
             switch (choice) {
                 case 1 -> loadData();
                 case 2 -> generateTimetable();
@@ -64,9 +71,39 @@ public class ConsoleUI {
     }
 
     // Loads courses, instructors, rooms and special requests from the data folder;
-    // to be implemented in a later version.
+    // Clears existing data first to prevent duplicate entries on repeated loads.
     private void loadData() {
-        System.out.println("Load input data: not implemented yet.");
+        System.out.println("\nLoading input data...");
+        department.clear();
+        timetable.clear();
+
+        List<InputReader> readers = new ArrayList<>();
+        readers.add(new RoomReader("data/rooms.csv"));
+        readers.add(new InstructorReader("data/instructors.txt"));
+        readers.add(new CourseReader("data/courses.csv"));
+        readers.add(new RequestReader("data/constraints.txt"));
+
+        List<String> allWarnings = new ArrayList<>();
+
+        for (InputReader reader : readers) {
+            reader.read(department);
+            allWarnings.addAll(reader.getWarnings());
+        }
+
+        // Print warnings if any were produced
+        if (!allWarnings.isEmpty()) {
+            System.out.println("\nWarnings encountered during loading:");
+            for (String warning : allWarnings) {
+                System.out.println("  " + warning);
+            }
+        }
+
+        System.out.println("\nData loading completed:");
+        System.out.println("  Rooms: " + department.getRooms().size());
+        System.out.println("  Instructors: " + department.getInstructors().size());
+        System.out.println("  Courses: " + department.getCourses().size());
+        System.out.println("  Special Requests: " + department.getRequests().size());
+        System.out.println();
     }
 
     // Runs the automatic scheduler and displays the generation summary;
@@ -124,7 +161,7 @@ public class ConsoleUI {
             }
             return value;
         } catch (NumberFormatException e) {
-            System.out.println("Please enter a number from the menu.");
+            System.out.println("Please enter a valid number from the menu.");
             return -1;
         }
     }
