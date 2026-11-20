@@ -46,10 +46,9 @@ public class Room {
         return false;
     }
 
-    // Returns true if the room has the right type and enough capacity for the
-    // session;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the room has the right type and enough capacity for the session.
     public boolean isSuitableFor(Session session) {
-        return false;
+        return hasType(session.getType().getRoomType())
+                && hasCapacityFor(session.getCourse().getStudentCount());
     }
 }

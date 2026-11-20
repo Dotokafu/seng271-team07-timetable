@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 // Runs the automatic scheduling algorithm: places every session into a time slot and a room.
@@ -46,10 +48,17 @@ public class Scheduler {
         return null;
     }
 
-    // Returns the suitable rooms for the session, smallest suitable room first;
-    // returns null for now, to be implemented in a later version.
+    // Returns the rooms with the right type and enough capacity, smallest first (best fit).
+    // An empty list means the session is NO ROOM (FR-08).
     private List<Room> findCandidateRooms(Session session) {
-        return null;
+        List<Room> candidates = new ArrayList<>();
+        for (Room room : department.getRooms()) {
+            if (room.isSuitableFor(session)) {
+                candidates.add(room);
+            }
+        }
+        candidates.sort(Comparator.comparingInt(Room::getCapacity));
+        return candidates;
     }
 
     // Tries to place one session and returns true if it was placed;
