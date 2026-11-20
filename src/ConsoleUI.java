@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -36,7 +37,6 @@ public class ConsoleUI {
             printMenu();
             choice = readInt("Select an option: ", 0, 8);
             if (choice == -1) {
-                // Invalid input message already printed by readInt; do not run switch
                 continue;
             }
 
@@ -70,39 +70,80 @@ public class ConsoleUI {
         System.out.println(" 0. Exit");
     }
 
-    // Loads courses, instructors, rooms and special requests from the data folder;
-    // Clears existing data first to prevent duplicate entries on repeated loads.
+    // Loads the four input files and shows the result as in Screen 2; returns to the menu if a file is missing.
     private void loadData() {
-        System.out.println("\nLoading input data...");
+        String roomsFile = "data/rooms.csv";
+        String instructorsFile = "data/instructors.txt";
+        String coursesFile = "data/courses.csv";
+        String requestsFile = "data/constraints.txt";
+
+        System.out.println();
+        System.out.println("=== LOAD INPUT DATA ===");
+
+        boolean missing = false;
+        for (String path : new String[] { roomsFile, instructorsFile, coursesFile, requestsFile }) {
+            if (!new File(path).exists()) {
+                System.out.println("Error: " + path + " not found.");
+                missing = true;
+            }
+        }
+        if (missing) {
+            System.out.println("No data was loaded. Returning to the main menu.");
+            System.out.println();
+            return;
+        }
+
         department.clear();
         timetable.clear();
 
-        List<InputReader> readers = new ArrayList<>();
-        readers.add(new RoomReader("data/rooms.csv"));
-        readers.add(new InstructorReader("data/instructors.txt"));
-        readers.add(new CourseReader("data/courses.csv"));
-        readers.add(new RequestReader("data/constraints.txt"));
+        RoomReader roomReader = new RoomReader(roomsFile);
+        InstructorReader instructorReader = new InstructorReader(instructorsFile);
+        CourseReader courseReader = new CourseReader(coursesFile);
+        RequestReader requestReader = new RequestReader(requestsFile);
 
-        List<String> allWarnings = new ArrayList<>();
-
+        List<InputReader> readers = List.of(roomReader, instructorReader, courseReader, requestReader);
+        List<String> warnings = new ArrayList<>();
         for (InputReader reader : readers) {
             reader.read(department);
-            allWarnings.addAll(reader.getWarnings());
+            warnings.addAll(reader.getWarnings());
         }
 
-        // Print warnings if any were produced
-        if (!allWarnings.isEmpty()) {
-            System.out.println("\nWarnings encountered during loading:");
-            for (String warning : allWarnings) {
-                System.out.println("  " + warning);
+        int mandatory = requestReader.getMandatoryCount();
+        int preferred = requestReader.getPreferredCount();
+        printLoaded(roomsFile, department.getRooms().size() + " rooms loaded");
+        printLoaded(instructorsFile, department.getInstructors().size() + " instructors loaded");
+        printLoaded(coursesFile, department.getCourses().size() + " courses loaded");
+        printLoaded(requestsFile, (mandatory + preferred) + " requests loaded ("
+                + mandatory + " mandatory, " + preferred + " preferred)");
+
+        if (!warnings.isEmpty()) {
+            System.out.println();
+            System.out.println("WARNINGS:");
+            for (String warning : warnings) {
+                System.out.println("   " + warning);
             }
         }
 
-        System.out.println("\nData loading completed:");
-        System.out.println("  Rooms: " + department.getRooms().size());
-        System.out.println("  Instructors: " + department.getInstructors().size());
-        System.out.println("  Courses: " + department.getCourses().size());
-        System.out.println("  Special Requests: " + department.getRequests().size());
+        System.out.println();
+        System.out.println("Data loaded with " + warnings.size() + (warnings.size() == 1 ? " warning." : " warnings."));
+        waitForEnter();
+    }
+
+    // Prints one "Reading <file> ..... <result>" line of the load screen.
+    private void printLoaded(String path, String result) {
+        StringBuilder line = new StringBuilder("Reading " + path + " ");
+        while (line.length() < 33) {
+            line.append('.');
+        }
+        System.out.println(line + " " + result);
+    }
+
+    // Waits until the user presses Enter before the menu is shown again.
+    private void waitForEnter() {
+        System.out.print("Press Enter to return to the main menu...");
+        if (scanner.hasNextLine()) {
+            scanner.nextLine();
+        }
         System.out.println();
     }
 
@@ -148,10 +189,13 @@ public class ConsoleUI {
         System.out.println("Save timetable and reports: not implemented yet.");
     }
 
-    // Reads an integer from the user within [min, max];
-    // returns -1 if the input is not a valid number in range.
+    // Reads an integer within [min, max]; returns -1 if it is invalid and 0 (exit) if the input has ended.
     private int readInt(String prompt, int min, int max) {
         System.out.print(prompt);
+        if (!scanner.hasNextLine()) {
+            System.out.println();
+            return 0;
+        }
         String line = scanner.nextLine().trim();
         try {
             int value = Integer.parseInt(line);
