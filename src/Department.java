@@ -47,34 +47,53 @@ public class Department {
         requests.add(request);
     }
 
-    // Returns the course with the given code;
-    // returns null for now, to be implemented in a later version.
+    // Returns the course with the given code, or null if not found.
     public Course findCourse(String code) {
+        for (Course course : courses) {
+            if (course.getCode().equals(code)) {
+                return course;
+            }
+        }
         return null;
     }
 
-    // Returns the instructor with the given ID;
-    // returns null for now, to be implemented in a later version.
+    // Returns the instructor with the given ID, or null if not found.
     public Instructor findInstructor(String id) {
+        for (Instructor instructor : instructors) {
+            if (instructor.getId().equals(id)) {
+                return instructor;
+            }
+        }
         return null;
     }
 
-    // Returns the room with the given ID;
-    // returns null for now, to be implemented in a later version.
+    // Returns the room with the given ID, or null if not found.
     public Room findRoom(String id) {
+        for (Room room : rooms) {
+            if (room.getId().equals(id)) {
+                return room;
+            }
+        }
         return null;
     }
 
-    // Returns the session with the given label;
-    // returns null for now, to be implemented in a later version.
+    // Returns the session with the given label, or null if not found.
     public Session findSession(String label) {
+        for (Session session : getAllSessions()) {
+            if (session.getLabel().equals(label)) {
+                return session;
+            }
+        }
         return null;
     }
 
-    // Returns the theory and lab sessions of all courses in one list;
-    // returns null for now, to be implemented in a later version.
+    // Returns the theory and lab sessions of all courses in one list.
     public List<Session> getAllSessions() {
-        return null;
+        List<Session> allSessions = new ArrayList<>();
+        for (Course course : courses) {
+            allSessions.addAll(course.getSessions());
+        }
+        return allSessions;
     }
 
     // Returns only the fixed-time requests, which are scheduled first;

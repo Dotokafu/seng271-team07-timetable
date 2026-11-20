@@ -22,9 +22,12 @@ public class Session {
         return hours;
     }
 
-    // Returns the short name of the session, e.g. SENG201-T (theory) or SENG201-L (lab);
-    // returns null for now, to be implemented in a later version.
+    // Returns the short name of the session, e.g. SENG201-T (theory) or SENG201-L (lab).
     public String getLabel() {
-        return null;
+        if (type == SessionType.THEORY) {
+            return course.getCode() + "-T";
+        } else {
+            return course.getCode() + "-L";
+        }
     }
 }

@@ -65,9 +65,13 @@ public class Course {
         return sessions;
     }
 
-    // Will create the theory and lab sessions from the hours; to be implemented in
-    // a later version
+    // Creates the theory and lab sessions from the hours.
     public void createSessions() {
-
+        if (theoryHours > 0) {
+            sessions.add(new Session(this, SessionType.THEORY, theoryHours));
+        }
+        if (labHours > 0) {
+            sessions.add(new Session(this, SessionType.LAB, labHours));
+        }
     }
 }

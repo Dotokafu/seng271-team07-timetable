@@ -29,26 +29,25 @@ public class Room {
     public List<TimeSlot> getUnavailableSlots() {
         return unavailableSlots;
     }
-    
-    // Returns true if the room can hold this many students;
-    // returns false for now, to be implemented in a later version.
+
+    // Returns true if the room can hold this many students.
     public boolean hasCapacityFor(int students) {
-        return false;
+        return capacity >= students;
     }
 
-    // Returns true if the room is of the given type;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the room is of the given type.
     public boolean hasType(RoomType type) {
-        return false;
+        return this.type == type;
     }
-   
+
     // Returns true if the room is not unavailable at this slot;
     // returns false for now, to be implemented in a later version.
     public boolean isAvailable(TimeSlot slot) {
         return false;
     }
-    
-    // Returns true if the room has the right type and enough capacity for the session;
+
+    // Returns true if the room has the right type and enough capacity for the
+    // session;
     // returns false for now, to be implemented in a later version.
     public boolean isSuitableFor(Session session) {
         return false;
