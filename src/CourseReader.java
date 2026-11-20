@@ -15,8 +15,10 @@ public class CourseReader extends InputReader {
 
         for (String line : lines) {
             lineNo++;
+            if (line.isEmpty()) {
+                continue;
+            }
 
-            // Fields: code, title, year, instructorId, theoryHours, labHours, students
             String[] fields = splitLine(line, ",", 7, lineNo);
             if (fields == null) {
                 continue;
@@ -25,8 +27,7 @@ public class CourseReader extends InputReader {
             String code = fields[0];
             String title = fields[1];
 
-            // Skip the header line
-            if (lineNo == 1 && code.equalsIgnoreCase("code")) {
+            if (code.equalsIgnoreCase("code")) {
                 continue;
             }
 
@@ -70,12 +71,12 @@ public class CourseReader extends InputReader {
                 continue;
             }
 
-            if (theoryHours < 0 || labHours < 0 || theoryHours + labHours == 0) {
-                addWarning(lineNo, "hours must be 0 or more, and theory + lab must be greater than 0");
+            if (theoryHours + labHours == 0) {
+                addWarning(lineNo, "theory hours + lab hours must be greater than 0");
                 continue;
             }
 
-            if (students <= 0) {
+            if (students == 0) {
                 addWarning(lineNo, "students must be greater than 0");
                 continue;
             }

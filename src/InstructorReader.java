@@ -15,8 +15,10 @@ public class InstructorReader extends InputReader {
 
         for (String line : lines) {
             lineNo++;
+            if (line.isEmpty()) {
+                continue;
+            }
 
-            // Fields: instructorId; name; unavailableSlots; preferredSlots
             String[] fields = splitLine(line, ";", 4, lineNo);
             if (fields == null) {
                 continue;
@@ -25,8 +27,7 @@ public class InstructorReader extends InputReader {
             String id = fields[0];
             String name = fields[1];
 
-            // Skip the header line
-            if (lineNo == 1 && id.equalsIgnoreCase("instructorId")) {
+            if (id.equalsIgnoreCase("instructorId")) {
                 continue;
             }
 
