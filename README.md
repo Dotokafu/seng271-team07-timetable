@@ -23,8 +23,16 @@ For VS Code users:
 3. Open `src/Main.java` and click **Run** above the `main` method.
 
 ## Input Files
-To be added in a later version.
+The application reads four files from the `data/` folder (formats are described in SRS v2, Section 5):
 
+| File | Format | Fields |
+| --- | --- | --- |
+| data/courses.csv | CSV, separated by `,` | code, title, year, instructorId, theoryHours, labHours, students |
+| data/instructors.txt | TXT, separated by `;` | instructorId; name; unavailableSlots; preferredSlots |
+| data/rooms.csv | CSV, separated by `,` | roomId, type, capacity, unavailableSlots |
+| data/constraints.txt | TXT, separated by `;` | targetCode; requestType; priority; value |
+
+Time slots are written as `DAY:START-END` (e.g. `MONDAY:09-12`); several slots are separated by `|`, and `None` means no slots. Invalid lines are skipped with a warning that shows the file name and line number.
 
 ## Using the Application
 | Menu option | What it does |
@@ -55,9 +63,10 @@ To be added in a later version.
 | Version | Tag | Date | Summary |
 | --- | --- | --- | --- |
 | Code v1 | code-v1 | 08.11.2026 | Project skeleton and main menu |
+| Code v2 | code-v2 | 22.11.2026 | Input file processing and object management |
 
 ## Known Limitations
-- Code v1 is a skeleton: the main menu runs, but options 1–8 only print "not implemented yet".
+- Code v2 reads and validates the input files (menu option 1); options 2–8 still print "not implemented yet".
 
 ## Documents
 - SRS: docs/requirements/
