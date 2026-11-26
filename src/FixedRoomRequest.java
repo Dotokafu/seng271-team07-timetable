@@ -17,17 +17,27 @@ public class FixedRoomRequest extends SpecialRequest {
         return room;
     }
 
-    // Returns true if this request applies to the given session;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if this request applies to the given session (same course and session type).
     @Override
     public boolean appliesTo(Session session) {
-        return false;
+        return super.appliesTo(session) && session.getType() == this.sessionType;
     }
 
-    // Returns a violation if the session is not placed in the requested room;
-    // returns null for now, to be implemented in a later version.
+    // Returns a violation if the session is not placed in the requested room.
     @Override
     public Violation check(Session session, TimeSlot start, Room room) {
-        return null;
+        if (!appliesTo(session)) {
+            return null;
+        }
+        if (room != null && this.room != null
+                && room.getId().equals(this.room.getId())) {
+            return null;
+        }
+        String requiredRoomId = (this.room != null) ? this.room.getId() : "unknown";
+        return new Violation(
+                "FIXED_ROOM",
+                "FIXED_ROOM: Session must use room " + requiredRoomId + ".",
+                isMandatory()
+        );
     }
 }

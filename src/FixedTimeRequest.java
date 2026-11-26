@@ -17,17 +17,23 @@ public class FixedTimeRequest extends SpecialRequest {
         return start;
     }
 
-    // Returns true if this request applies to the given session;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if this request applies to the given session (same course and session type).
     @Override
     public boolean appliesTo(Session session) {
-        return false;
+        return super.appliesTo(session) && session.getType() == this.sessionType;
     }
 
-    // Returns a violation if the session is not placed at the requested start slot;
-    // returns null for now, to be implemented in a later version.
+    // Returns an HC-08 violation if the session is not placed at the requested start slot.
     @Override
     public Violation check(Session session, TimeSlot start, Room room) {
-        return null;
+        if (!appliesTo(session)) {
+            return null;
+        }
+        if (start != null && this.start != null
+                && start.getDay() == this.start.getDay()
+                && start.getHour() == this.start.getHour()) {
+            return null;
+        }
+        return new Violation("HC-08", "HC-08: Fixed-time request could not be met.", isMandatory());
     }
 }

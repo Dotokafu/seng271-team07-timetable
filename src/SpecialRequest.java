@@ -16,10 +16,12 @@ public abstract class SpecialRequest {
         return mandatory;
     }
 
-    // Returns true if this request applies to the given session;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if this request belongs to the same course as the given session.
     public boolean appliesTo(Session session) {
-        return false;
+        if (session == null || session.getCourse() == null || course == null) {
+            return false;
+        }
+        return course.getCode().equals(session.getCourse().getCode());
     }
 
     public abstract Violation check(Session session, TimeSlot start, Room room);
