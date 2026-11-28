@@ -64,13 +64,13 @@ public class ConstraintChecker {
         }
 
         if (instructorBusy) {
-            violations.add(new Violation("HC-01", "HC-01: Instructor is busy at this time.", true));
+            violations.add(new Violation(Rule.INSTRUCTOR_BUSY));
         }
         if (roomBusy) {
-            violations.add(new Violation("HC-02", "HC-02: Room is already used at this time.", true));
+            violations.add(new Violation(Rule.ROOM_BUSY));
         }
         if (yearGroupBusy) {
-            violations.add(new Violation("HC-03", "HC-03: Year group already has a class at this time.", true));
+            violations.add(new Violation(Rule.YEAR_GROUP_BUSY));
         }
 
         Violation workingHoursViolation = checkWorkingHours(session, start);
@@ -79,23 +79,19 @@ public class ConstraintChecker {
         }
 
         if (room != null && !room.hasCapacityFor(course.getStudentCount())) {
-            violations.add(new Violation("HC-05", "HC-05: No room with enough capacity.", true));
+            violations.add(new Violation(Rule.ROOM_CAPACITY));
         }
         if (room != null && session.getType() != null && !room.hasType(session.getType().getRoomType())) {
-            violations.add(new Violation("HC-06", "HC-06: Room type does not match session.", true));
+            violations.add(new Violation(Rule.ROOM_TYPE));
         }
         if (instructorUnavailable) {
-            violations.add(new Violation("HC-07", "HC-07: Instructor is unavailable at this time.", true));
+            violations.add(new Violation(Rule.INSTRUCTOR_UNAVAILABLE));
         }
 
-        for (Violation requestViolation : checkRequests(session, start, room)) {
-            if (requestViolation.isHard()) {
-                violations.add(requestViolation);
-            }
-        }
+        violations.addAll(checkRequests(session, start, room));
 
         if (roomUnavailable) {
-            violations.add(new Violation("HC-09", "HC-09: Room is unavailable at this time.", true));
+            violations.add(new Violation(Rule.ROOM_UNAVAILABLE));
         }
 
         return violations;
@@ -125,19 +121,19 @@ public class ConstraintChecker {
                 || session.getHours() <= 0
                 || start.getHour() < 9
                 || start.getHour() + session.getHours() > 17) {
-            return new Violation("HC-04", "HC-04: Session exceeds working hours (09:00-17:00).", true);
+            return new Violation(Rule.WORKING_HOURS);
         }
         return null;
     }
 
-    // Returns the violations of all special requests that apply to this session.
+    // Returns the violations of all mandatory special requests that apply to this session.
     private List<Violation> checkRequests(Session session, TimeSlot start, Room room) {
         List<Violation> violations = new ArrayList<>();
         if (department == null || session == null) {
             return violations;
         }
         for (SpecialRequest request : department.getRequests()) {
-            if (request.appliesTo(session)) {
+            if (request.isMandatory() && request.appliesTo(session)) {
                 Violation violation = request.check(session, start, room);
                 if (violation != null) {
                     violations.add(violation);

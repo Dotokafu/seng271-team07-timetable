@@ -34,10 +34,6 @@ public class FixedRoomRequest extends SpecialRequest {
             return null;
         }
         String requiredRoomId = (this.room != null) ? this.room.getId() : "unknown";
-        return new Violation(
-                "FIXED_ROOM",
-                "FIXED_ROOM: Session must use room " + requiredRoomId + ".",
-                isMandatory()
-        );
+        return new Violation(Rule.FIXED_ROOM, "Session must use room " + requiredRoomId + ".");
     }
 }

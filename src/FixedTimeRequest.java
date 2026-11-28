@@ -34,6 +34,6 @@ public class FixedTimeRequest extends SpecialRequest {
                 && start.getHour() == this.start.getHour()) {
             return null;
         }
-        return new Violation("HC-08", "HC-08: Fixed-time request could not be met.", isMandatory());
+        return new Violation(Rule.FIXED_TIME);
     }
 }
