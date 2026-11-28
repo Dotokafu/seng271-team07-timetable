@@ -26,30 +26,94 @@ public class Scheduler {
         return checker;
     }
 
-    // Generates the whole timetable: fixed-time sessions first, then the others in order;
-    // to be implemented in a later version.
-    public void generate() {
+    // Builds the timetable and returns one result per session.
+    public List<SchedulingResult> generate() {
+        timetable.clear();
+        List<SchedulingResult> results = new ArrayList<>(scheduleFixedSessions());
+
+        List<Session> fixedSessions = new ArrayList<>();
+        for (SchedulingResult result : results) {
+            fixedSessions.add(result.getSession());
+        }
+
+        List<Session> remaining = new ArrayList<>();
+        for (Session session : department.getAllSessions()) {
+            if (!fixedSessions.contains(session)) {
+                remaining.add(session);
+            }
+        }
+
+        for (Session session : sortSessions(remaining)) {
+            results.add(scheduleSession(session));
+        }
+        return results;
     }
 
-    // Suggests a time slot for an unscheduled session, used in the classroom request email;
+    // Suggests a slot for an unscheduled session (classroom request email);
     // returns null for now, to be implemented in a later version.
     public TimeSlot suggestSlot(Session session) {
         return null;
     }
 
-    // Places the sessions that have a mandatory fixed-time request;
-    // to be implemented in a later version.
-    private void scheduleFixedSessions() {
+    // Places mandatory fixed-time sessions only at their requested start.
+    private List<SchedulingResult> scheduleFixedSessions() {
+        List<SchedulingResult> results = new ArrayList<>();
+        for (FixedTimeRequest request : department.getFixedTimeRequests()) {
+            if (!request.isMandatory()) {
+                continue;
+            }
+
+            Session session = null;
+            for (Session candidate : request.getCourse().getSessions()) {
+                if (candidate.getType() == request.getSessionType()) {
+                    session = candidate;
+                }
+            }
+            if (session == null) {
+                continue;
+            }
+
+            List<Room> rooms = findCandidateRooms(session);
+            if (rooms.isEmpty()) {
+                results.add(unscheduled(session, true, ProblemType.NO_ROOM, noRoomReason(session), 0));
+                continue;
+            }
+
+            TimeSlot start = request.getStart();
+            List<Violation> violations = new ArrayList<>();
+            SchedulingResult placed = null;
+            int rejected = 0;
+            for (Room room : rooms) {
+                List<Violation> found = checker.checkHard(session, start, room);
+                if (found.isEmpty()) {
+                    timetable.assign(session, start, room);
+                    placed = new SchedulingResult(session, true, timetable.findAssignment(session), null,
+                            rejected, "fixed by request");
+                    break;
+                }
+                violations.addAll(found);
+                rejected++;
+            }
+
+            if (placed != null) {
+                results.add(placed);
+            } else {
+                results.add(unscheduled(session, true, ProblemType.CONSTRAINT,
+                        "Fixed time conflict: " + mainReason(violations), rooms.size()));
+            }
+        }
+        return results;
     }
 
-    // Returns the sessions in scheduling order: most students first, theory before lab;
-    // returns null for now, to be implemented in a later version.
+    // Returns the sessions in order: most students first, theory first.
     private List<Session> sortSessions(List<Session> sessions) {
-        return null;
+        List<Session> sorted = new ArrayList<>(sessions);
+        sorted.sort(Comparator.comparingInt((Session s) -> s.getCourse().getStudentCount()).reversed()
+                .thenComparing(Session::getType));
+        return sorted;
     }
 
-    // Returns the rooms with the right type and enough capacity, smallest first (best fit).
-    // An empty list means the session is NO ROOM (FR-08).
+    // Returns suitable rooms, smallest first; empty means NO ROOM (FR-08).
     private List<Room> findCandidateRooms(Session session) {
         List<Room> candidates = new ArrayList<>();
         for (Room room : department.getRooms()) {
@@ -61,10 +125,86 @@ public class Scheduler {
         return candidates;
     }
 
-    // Tries to place one session and returns true if it was placed;
-    // returns false for now, to be implemented in a later version.
-    private boolean scheduleSession(Session session) {
-        return false;
+    // Tries starts hour-first and rooms until all hard rules hold.
+    private SchedulingResult scheduleSession(Session session) {
+        List<Room> rooms = findCandidateRooms(session);
+        if (rooms.isEmpty()) {
+            return unscheduled(session, false, ProblemType.NO_ROOM, noRoomReason(session), 0);
+        }
+
+        List<Violation> violations = new ArrayList<>();
+        int rejected = 0;
+        for (int hour = 9; hour + session.getHours() <= 17; hour++) {
+            for (Day day : Day.values()) {
+                TimeSlot start = new TimeSlot(day, hour);
+                for (Room room : rooms) {
+                    List<Violation> found = checker.checkHard(session, start, room);
+                    if (found.isEmpty()) {
+                        timetable.assign(session, start, room);
+                        return new SchedulingResult(session, false, timetable.findAssignment(session), null,
+                                rejected, requestNote(session));
+                    }
+                    violations.addAll(found);
+                    rejected++;
+                }
+            }
+        }
+
+        if (violations.isEmpty()) {
+            return unscheduled(session, false, ProblemType.CONSTRAINT,
+                    new Violation(Rule.WORKING_HOURS).toString(), 0);
+        }
+
+        boolean onlyRoomRules = true;
+        for (Violation violation : violations) {
+            if (!violation.getRule().isRoomRule()) {
+                onlyRoomRules = false;
+            }
+        }
+        ProblemType type = onlyRoomRules ? ProblemType.NO_ROOM : ProblemType.CONSTRAINT;
+        return unscheduled(session, false, type, mainReason(violations), rejected);
     }
 
+    // Records the session as unscheduled and returns its result.
+    private SchedulingResult unscheduled(Session session, boolean fixed, ProblemType type, String reason,
+            int rejected) {
+        UnscheduledSession problem = new UnscheduledSession(session, type, reason);
+        timetable.addUnscheduled(problem);
+        return new SchedulingResult(session, fixed, null, problem, rejected, null);
+    }
+
+    // Returns the NO ROOM reason, e.g. no laboratory with capacity >= 70.
+    private String noRoomReason(Session session) {
+        RoomType type = session.getType().getRoomType();
+        String typeName = type.name().toLowerCase();
+        for (Room room : department.getRooms()) {
+            if (room.hasType(type)) {
+                return new Violation(Rule.ROOM_CAPACITY,
+                        "no " + typeName + " with capacity >= " + session.getCourse().getStudentCount()).toString();
+            }
+        }
+        return new Violation(Rule.ROOM_TYPE, "no " + typeName + " in the room list").toString();
+    }
+
+    // Returns the first violation a new room cannot solve, else the first.
+    private String mainReason(List<Violation> violations) {
+        for (Violation violation : violations) {
+            if (!violation.getRule().isRoomRule()) {
+                return violation.toString();
+            }
+        }
+        return violations.get(0).toString();
+    }
+
+    // Returns a note if the session has a mandatory fixed-room request.
+    private String requestNote(Session session) {
+        for (SpecialRequest request : department.getRequests()) {
+            if (request instanceof FixedRoomRequest fixedRoom && fixedRoom.isMandatory()
+                    && fixedRoom.getCourse() == session.getCourse()
+                    && fixedRoom.getSessionType() == session.getType()) {
+                return "special request: must use " + fixedRoom.getRoom().getId();
+            }
+        }
+        return null;
+    }
 }

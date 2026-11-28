@@ -96,10 +96,15 @@ public class Department {
         return allSessions;
     }
 
-    // Returns only the fixed-time requests, which are scheduled first;
-    // returns null for now, to be implemented in a later version.
+    // Returns only the fixed-time requests, which are scheduled first.
     public List<FixedTimeRequest> getFixedTimeRequests() {
-        return null;
+        List<FixedTimeRequest> fixedTimeRequests = new ArrayList<>();
+        for (SpecialRequest request : requests) {
+            if (request instanceof FixedTimeRequest fixedTime) {
+                fixedTimeRequests.add(fixedTime);
+            }
+        }
+        return fixedTimeRequests;
     }
 
     public void clear() {

@@ -37,9 +37,13 @@ public class Timetable {
 
     }
 
-    // Returns the assignment of the given session;
-    // returns null for now, to be implemented in a later version.
+    // Returns the assignment of the given session, or null if it is not placed.
     public Assignment findAssignment(Session session) {
+        for (Assignment assignment : assignments) {
+            if (assignment.getSession() == session) {
+                return assignment;
+            }
+        }
         return null;
     }
 
