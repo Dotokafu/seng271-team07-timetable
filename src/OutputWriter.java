@@ -18,10 +18,129 @@ public class OutputWriter {
         return outputFolder;
     }
 
-    // Formats a summary of the timetable generation results;
-    // returns null for now, to be implemented in a later version.
+    // Formats a summary of the timetable generation results (Screen 3) from detailed scheduling results.
+    public String formatGenerationReport(List<SchedulingResult> results) {
+        List<SchedulingResult> safeResults = (results != null) ? results : List.of();
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n");
+
+        sb.append("Step 1/2: Processing fixed-time requests...\n");
+        int fixedCount = 0;
+        for (SchedulingResult result : safeResults) {
+            if (result.isFixed()) {
+                sb.append(formatResultLine(result)).append('\n');
+                fixedCount++;
+            }
+        }
+        if (fixedCount == 0) {
+            sb.append("  (none)\n");
+        }
+
+        sb.append("Step 2/2: Scheduling remaining sessions...\n");
+        int remainingCount = 0;
+        for (SchedulingResult result : safeResults) {
+            if (!result.isFixed()) {
+                sb.append(formatResultLine(result)).append('\n');
+                remainingCount++;
+            }
+        }
+        if (remainingCount == 0) {
+            sb.append("  (none)\n");
+        }
+
+        int scheduled = 0;
+        for (SchedulingResult result : safeResults) {
+            if (result.isPlaced()) {
+                scheduled++;
+            }
+        }
+        int total = safeResults.size();
+        int unscheduled = total - scheduled;
+        int warnings = 0;
+
+        sb.append("--------------------------------------------------\n");
+        sb.append("SUMMARY: Total sessions: ").append(total)
+                .append(" | Scheduled: ").append(scheduled)
+                .append(" | Unscheduled: ").append(unscheduled)
+                .append(" | Warnings: ").append(warnings).append('\n');
+        sb.append("--------------------------------------------------\n");
+        return sb.toString();
+    }
+
+    // Formats a fallback generation summary directly from the Timetable state.
     public String formatGenerationReport() {
-        return null;
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n");
+        for (Assignment assignment : timetable.getAssignments()) {
+            sb.append(formatPlacedLine(assignment, 0, null)).append('\n');
+        }
+        for (UnscheduledSession problem : timetable.getUnscheduled()) {
+            sb.append(formatFailedLine(problem.getSession(), problem)).append('\n');
+        }
+        int scheduled = timetable.getAssignments().size();
+        int unscheduled = timetable.getUnscheduled().size();
+        int total = scheduled + unscheduled;
+        sb.append("--------------------------------------------------\n");
+        sb.append("SUMMARY: Total sessions: ").append(total)
+                .append(" | Scheduled: ").append(scheduled)
+                .append(" | Unscheduled: ").append(unscheduled)
+                .append(" | Warnings: 0\n");
+        sb.append("--------------------------------------------------\n");
+        return sb.toString();
+    }
+
+    // Formats one placed or unscheduled SchedulingResult line.
+    private String formatResultLine(SchedulingResult result) {
+        if (result.isPlaced()) {
+            return formatPlacedLine(result.getAssignment(), result.getRejectedAttempts(), result.getNote());
+        }
+        return formatFailedLine(result.getSession(), result.getProblem());
+    }
+
+    // Formats a successfully placed session line with optional note or rejected attempt count.
+    private String formatPlacedLine(Assignment assignment, int rejectedAttempts, String note) {
+        Session session = assignment.getSession();
+        String label = session.getLabel();
+        String day = shortDay(assignment.getStart().getDay());
+        int startHour = assignment.getStart().getHour();
+        int endHour = startHour + session.getHours();
+        String time = String.format("%s %02d:00-%02d:00", day, startHour, endHour);
+        String roomId = assignment.getRoom().getId();
+
+        StringBuilder line = new StringBuilder(
+                String.format("[OK]   %-10s %-16s %-5s", label, time, roomId).stripTrailing()
+        );
+        if (note != null && !note.isEmpty()) {
+            line.append("  (").append(note).append(')');
+        } else if (rejectedAttempts > 0) {
+            line.append("  (after ").append(rejectedAttempts)
+                    .append(rejectedAttempts == 1 ? " rejected attempt)" : " rejected attempts)");
+        }
+        return line.toString();
+    }
+
+    // Formats an unscheduled session failure line with its reason and problem type tag.
+    private String formatFailedLine(Session session, UnscheduledSession problem) {
+        String label = (session != null) ? session.getLabel() : "unknown";
+        String reason = (problem != null) ? problem.getReason() : "Could not be scheduled";
+        String tag = (problem != null && problem.getProblemType() != null)
+                ? " [" + problem.getProblemType() + "]"
+                : "";
+        return String.format("[FAIL] %-10s %s%s", label, reason, tag);
+    }
+
+    // Returns the 3-letter abbreviation of a working day.
+    private String shortDay(Day day) {
+        if (day == null) {
+            return "";
+        }
+        return switch (day) {
+            case MONDAY -> "Mon";
+            case TUESDAY -> "Tue";
+            case WEDNESDAY -> "Wed";
+            case THURSDAY -> "Thu";
+            case FRIDAY -> "Fri";
+        };
     }
 
     // Formats the weekly timetable of the given year group;

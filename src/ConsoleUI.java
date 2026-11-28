@@ -147,10 +147,19 @@ public class ConsoleUI {
         System.out.println();
     }
 
-    // Runs the automatic scheduler and displays the generation summary;
-    // to be implemented in a later version.
+    // Runs the automatic scheduler and displays the generation report (Screen 3).
     private void generateTimetable() {
-        System.out.println("Generate timetable: not implemented yet.");
+        if (department.getCourses().isEmpty()) {
+            System.out.println("\nNo input data loaded. Please load input data first (option 1).");
+            waitForEnter();
+            return;
+        }
+
+        List<SchedulingResult> results = scheduler.generate();
+        System.out.println();
+        System.out.print(output.formatGenerationReport(results));
+        System.out.println();
+        waitForEnter();
     }
 
     // Displays the weekly timetable for a selected year group (1-4);
