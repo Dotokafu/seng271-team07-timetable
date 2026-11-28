@@ -23,17 +23,18 @@ public class Timetable {
         Assignment newAssignment = new Assignment(session, start, room);
         assignments.add(newAssignment);
     }
-    
+
     // Moves the session to a new start slot and room by replacing its assignment;
     // to be implemented in a later version.
     public void move(Session session, TimeSlot newStart, Room newRoom) {
 
     }
 
-    // Removes the session's assignment and adds it to the unscheduled list as REMOVED;
+    // Removes the session's assignment and adds it to the unscheduled list as
+    // REMOVED;
     // to be implemented in a later version.
     public void remove(Session session) {
-        
+
     }
 
     // Returns the assignment of the given session;
@@ -46,25 +47,38 @@ public class Timetable {
         unscheduled.add(item);
     }
 
-    // Returns true if the instructor already teaches at this slot;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the instructor already teaches at this slot.
     public boolean isInstructorBusy(Instructor instructor, TimeSlot slot) {
+        for (Assignment assignment : assignments) {
+            if (assignment.covers(slot) && assignment.getSession().getCourse().getInstructor() == instructor) {
+                return true;
+            }
+        }
         return false;
     }
 
-    // Returns true if the room is already used at this slot;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the room is already used at this slot.
     public boolean isRoomBusy(Room room, TimeSlot slot) {
+        for (Assignment assignment : assignments) {
+            if (assignment.covers(slot) && assignment.getRoom() == room) {
+                return true;
+            }
+        }
         return false;
     }
-    
-    // Returns true if the year group already has a class at this slot;
-    // returns false for now, to be implemented in a later version.
+
+    // Returns true if the year group already has a class at this slot.
     public boolean isYearGroupBusy(int yearGroup, TimeSlot slot) {
+        for (Assignment assignment : assignments) {
+            if (assignment.covers(slot) && assignment.getSession().getCourse().getYearGroup() == yearGroup) {
+                return true;
+            }
+        }
         return false;
     }
-    
-    // Returns the assignments of one year group, used to print its weekly timetable;
+
+    // Returns the assignments of one year group, used to print its weekly
+    // timetable;
     // returns null for now, to be implemented in a later version.
     public List<Assignment> getAssignmentsForYear(int yearGroup) {
         return null;

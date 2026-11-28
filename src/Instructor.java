@@ -37,16 +37,14 @@ public class Instructor {
         return preferredSlots;
     }
 
-    // Returns true if the instructor can teach at this slot;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the instructor can teach at this slot.
     public boolean isAvailable(TimeSlot slot) {
-        return false;
+        return !unavailableSlots.contains(slot);
     }
 
-    // Returns true if this slot is one of the instructor's preferred slots;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if this slot is one of the instructor's preferred slots.
     public boolean isPreferred(TimeSlot slot) {
-        return false;
+        return preferredSlots.contains(slot);
     }
 
     public void addCourse(Course course) {

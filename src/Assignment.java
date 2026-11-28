@@ -22,10 +22,11 @@ public class Assignment {
         return room;
     }
 
-    // Returns true if this assignment covers the slot,
-    // returns false for now, to be implemented in a later version.
+    // Returns true if this assignment covers the slot.
     public boolean covers(TimeSlot slot) {
-        return false;
+        return (slot.getDay() == start.getDay() &&
+                slot.getHour() >= start.getHour() &&
+                slot.getHour() < start.getHour() + session.getHours());
     }
 
 }

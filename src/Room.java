@@ -40,13 +40,13 @@ public class Room {
         return this.type == type;
     }
 
-    // Returns true if the room is not unavailable at this slot;
-    // returns false for now, to be implemented in a later version.
+    // Returns true if the room is not unavailable at this slot.
     public boolean isAvailable(TimeSlot slot) {
-        return false;
+        return !unavailableSlots.contains(slot);
     }
 
-    // Returns true if the room has the right type and enough capacity for the session.
+    // Returns true if the room has the right type and enough capacity for the
+    // session.
     public boolean isSuitableFor(Session session) {
         return hasType(session.getType().getRoomType())
                 && hasCapacityFor(session.getCourse().getStudentCount());
