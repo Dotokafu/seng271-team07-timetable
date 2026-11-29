@@ -64,9 +64,11 @@ To be added in a later version.
 | --- | --- | --- | --- |
 | Code v1 | code-v1 | 08.11.2026 | Project skeleton and main menu |
 | Code v2 | code-v2 | 22.11.2026 | Input file processing and object management |
+| Code v3 | code-v3 | 29.11.2026 | Initial automatic scheduling algorithm and conflict detection |
 
 ## Known Limitations
-- Code v2 reads and validates the input files (menu option 1); options 2–8 still print "not implemented yet".
+- Code v3 loads the input files (option 1) and generates the timetable (option 2); options 3 to 8 still print "not implemented yet".
+- Soft constraints (SC-01 to SC-03) are not checked yet; they are planned for Code v4.
 
 ## Documents
 - SRS: docs/requirements/
