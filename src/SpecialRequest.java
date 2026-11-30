@@ -18,9 +18,6 @@ public abstract class SpecialRequest {
 
     // Returns true if this request belongs to the same course as the given session.
     public boolean appliesTo(Session session) {
-        if (session == null || session.getCourse() == null || course == null) {
-            return false;
-        }
         return course.getCode().equals(session.getCourse().getCode());
     }
 

@@ -26,14 +26,9 @@ public class FixedRoomRequest extends SpecialRequest {
     // Returns a violation if the session is not placed in the requested room.
     @Override
     public Violation check(Session session, TimeSlot start, Room room) {
-        if (!appliesTo(session)) {
+        if (room.getId().equals(this.room.getId())) {
             return null;
         }
-        if (room != null && this.room != null
-                && room.getId().equals(this.room.getId())) {
-            return null;
-        }
-        String requiredRoomId = (this.room != null) ? this.room.getId() : "unknown";
-        return new Violation(Rule.FIXED_ROOM, "Session must use room " + requiredRoomId + ".");
+        return new Violation(Rule.FIXED_ROOM, "Session must use room " + this.room.getId() + ".");
     }
 }

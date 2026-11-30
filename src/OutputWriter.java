@@ -21,13 +21,12 @@ public class OutputWriter {
 
     // Formats a summary of the timetable generation results (Screen 3) from detailed scheduling results.
     public String formatGenerationReport(List<SchedulingResult> results) {
-        List<SchedulingResult> safeResults = (results != null) ? results : List.of();
         StringBuilder sb = new StringBuilder();
         sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n");
 
         sb.append("Step 1/2: Processing fixed-time requests...\n");
         int fixedCount = 0;
-        for (SchedulingResult result : safeResults) {
+        for (SchedulingResult result : results) {
             if (result.isFixed()) {
                 sb.append(formatResultLine(result)).append('\n');
                 fixedCount++;
@@ -39,7 +38,7 @@ public class OutputWriter {
 
         sb.append("Step 2/2: Scheduling remaining sessions...\n");
         int remainingCount = 0;
-        for (SchedulingResult result : safeResults) {
+        for (SchedulingResult result : results) {
             if (!result.isFixed()) {
                 sb.append(formatResultLine(result)).append('\n');
                 remainingCount++;
@@ -50,12 +49,12 @@ public class OutputWriter {
         }
 
         int scheduled = 0;
-        for (SchedulingResult result : safeResults) {
+        for (SchedulingResult result : results) {
             if (result.isPlaced()) {
                 scheduled++;
             }
         }
-        int total = safeResults.size();
+        int total = results.size();
         int unscheduled = total - scheduled;
         int warnings = 0;
 
@@ -100,19 +99,12 @@ public class OutputWriter {
 
     // Formats an unscheduled session failure line with its reason and problem type tag.
     private String formatFailedLine(Session session, UnscheduledSession problem) {
-        String label = (session != null) ? session.getLabel() : "unknown";
-        String reason = (problem != null) ? problem.getReason() : "Could not be scheduled";
-        String tag = (problem != null && problem.getProblemType() != null)
-                ? " [" + problem.getProblemType() + "]"
-                : "";
-        return String.format("[FAIL] %-10s %s%s", label, reason, tag);
+        return String.format("[FAIL] %-10s %s [%s]", session.getLabel(), problem.getReason(),
+                problem.getProblemType());
     }
 
     // Returns the 3-letter abbreviation of a working day.
     private String shortDay(Day day) {
-        if (day == null) {
-            return "";
-        }
         return switch (day) {
             case MONDAY -> "Mon";
             case TUESDAY -> "Tue";

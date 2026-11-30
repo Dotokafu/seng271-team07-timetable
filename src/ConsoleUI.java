@@ -21,16 +21,6 @@ public class ConsoleUI {
         this.output = new OutputWriter(timetable, "output");
     }
 
-    public ConsoleUI(Department department, Timetable timetable, Scheduler scheduler,
-            ConstraintChecker checker, OutputWriter output) {
-        this.scanner = new Scanner(System.in);
-        this.department = department;
-        this.timetable = timetable;
-        this.scheduler = scheduler;
-        this.checker = checker;
-        this.output = output;
-    }
-
     public void start() {
         int choice = -1;
         while (choice != 0) {
@@ -50,7 +40,6 @@ public class ConsoleUI {
                 case 7 -> generateClassroomRequest();
                 case 8 -> saveTimetable();
                 case 0 -> System.out.println("Goodbye.");
-                default -> System.out.println("Unknown option: " + choice);
             }
         }
     }

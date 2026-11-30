@@ -26,12 +26,7 @@ public class FixedTimeRequest extends SpecialRequest {
     // Returns an HC-08 violation if the session is not placed at the requested start slot.
     @Override
     public Violation check(Session session, TimeSlot start, Room room) {
-        if (!appliesTo(session)) {
-            return null;
-        }
-        if (start != null && this.start != null
-                && start.getDay() == this.start.getDay()
-                && start.getHour() == this.start.getHour()) {
+        if (start.equals(this.start)) {
             return null;
         }
         return new Violation(Rule.FIXED_TIME);
