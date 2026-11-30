@@ -162,10 +162,15 @@ public class ConsoleUI {
         waitForEnter();
     }
 
-    // Displays the weekly timetable for a selected year group (1-4);
-    // to be implemented in a later version.
+    // Displays the weekly timetable for a selected year group (1-4).
     private void viewYearTimetable() {
-        System.out.println("View weekly timetable by year group: not implemented yet.");
+        int year = readInt("Enter year group (1-4): ", 1, 4);
+        if (year == -1) {
+            return;
+        }
+        System.out.println();
+        System.out.println(output.formatYearTimetable(year));
+        waitForEnter();
     }
 
     // Displays all scheduled sessions;
@@ -174,10 +179,12 @@ public class ConsoleUI {
         System.out.println("View all scheduled sessions: not implemented yet.");
     }
 
-    // Displays unscheduled sessions and soft-constraint warnings;
-    // to be implemented in a later version.
+    // Displays unscheduled sessions and soft-constraint warnings (Screen 5).
     private void viewUnscheduled() {
-        System.out.println("View unscheduled sessions and warnings: not implemented yet.");
+        List<Violation> warnings = checker.checkAllSoft();
+        System.out.println();
+        System.out.println(output.formatUnscheduled(warnings));
+        waitForEnter();
     }
 
     // Allows the coordinator to move or remove a scheduled session;
