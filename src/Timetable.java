@@ -81,11 +81,15 @@ public class Timetable {
         return false;
     }
 
-    // Returns the assignments of one year group, used to print its weekly
-    // timetable;
-    // returns null for now, to be implemented in a later version.
+    // Returns the assignments of one year group.
     public List<Assignment> getAssignmentsForYear(int yearGroup) {
-        return null;
+        List<Assignment> result = new ArrayList<>();
+        for (Assignment assignment : assignments) {
+            if (assignment.getSession().getCourse().getYearGroup() == yearGroup) {
+                result.add(assignment);
+            }
+        }
+        return result;
     }
 
     public void clear() {
