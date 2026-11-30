@@ -162,8 +162,18 @@ public class ConsoleUI {
         waitForEnter();
     }
 
+    // Returns true if a timetable has been generated.
+    private boolean isGenerated() {
+        return !timetable.getAssignments().isEmpty() || !timetable.getUnscheduled().isEmpty();
+    }
+
     // Displays the weekly timetable for a selected year group (1-4).
     private void viewYearTimetable() {
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
         int year = readInt("Enter year group (1-4): ", 1, 4);
         if (year == -1) {
             return;
@@ -181,6 +191,11 @@ public class ConsoleUI {
 
     // Displays unscheduled sessions and soft-constraint warnings (Screen 5).
     private void viewUnscheduled() {
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
         List<Violation> warnings = checker.checkAllSoft();
         System.out.println();
         System.out.println(output.formatUnscheduled(warnings));

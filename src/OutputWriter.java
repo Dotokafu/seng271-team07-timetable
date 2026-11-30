@@ -1,3 +1,4 @@
+import java.util.Comparator;
 import java.util.List;
 
 // Formats timetables, reports and classroom request emails, and saves them to files.
@@ -67,28 +68,6 @@ public class OutputWriter {
         return sb.toString();
     }
 
-    // Formats a fallback generation summary directly from the Timetable state.
-    public String formatGenerationReport() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n");
-        for (Assignment assignment : timetable.getAssignments()) {
-            sb.append(formatPlacedLine(assignment, 0, null)).append('\n');
-        }
-        for (UnscheduledSession problem : timetable.getUnscheduled()) {
-            sb.append(formatFailedLine(problem.getSession(), problem)).append('\n');
-        }
-        int scheduled = timetable.getAssignments().size();
-        int unscheduled = timetable.getUnscheduled().size();
-        int total = scheduled + unscheduled;
-        sb.append("--------------------------------------------------\n");
-        sb.append("SUMMARY: Total sessions: ").append(total)
-                .append(" | Scheduled: ").append(scheduled)
-                .append(" | Unscheduled: ").append(unscheduled)
-                .append(" | Warnings: 0\n");
-        sb.append("--------------------------------------------------\n");
-        return sb.toString();
-    }
-
     // Formats one placed or unscheduled SchedulingResult line.
     private String formatResultLine(SchedulingResult result) {
         if (result.isPlaced()) {
@@ -149,6 +128,7 @@ public class OutputWriter {
         StringBuilder sb = new StringBuilder();
         sb.append("=== WEEKLY TIMETABLE - YEAR ").append(yearGroup).append(" ===\n");
         List<Assignment> list = timetable.getAssignmentsForYear(yearGroup);
+        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay()).thenComparing(a -> a.getStart().getHour()));
         if (list.isEmpty()) {
             sb.append("No sessions scheduled for this year group.\n");
             return sb.toString();
@@ -178,7 +158,7 @@ public class OutputWriter {
             Session session = assignment.getSession();
             Course course = session.getCourse();
             int startHour = assignment.getStart().getHour();
-            sb.append(String.format("%-10s %02d:00-%02d:00  %-10s %-24s %-20s %s%n",
+            sb.append(String.format("%-10s %02d:00-%02d:00  %-10s %-30s %-20s %s%n",
                     assignment.getStart().getDay(), startHour, startHour + session.getHours(),
                     session.getLabel(), course.getTitle(), course.getInstructor().getName(),
                     assignment.getRoom().getId()));
@@ -225,7 +205,7 @@ public class OutputWriter {
 
         sb.append("\n=== SOFT-CONSTRAINT WARNINGS ===\n");
         if (warnings.isEmpty()) {
-            sb.append("No warnings.\n");
+            sb.append("Soft constraints are not checked yet.\n");
         } else {
             for (Violation warning : warnings) {
                 sb.append("[WARN] ").append(warning.getRule().getCode()).append(": ").append(warning.getMessage()).append("\n");
