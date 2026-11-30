@@ -110,9 +110,9 @@ public class ConstraintChecker {
     }
    
     // Returns the soft-rule warnings of the whole timetable, shown after generation;
-    // returns null for now, to be implemented in a later version.
+    // returns an empty list for now, to be implemented in a later version.
     public List<Violation> checkAllSoft() {
-        return null;
+        return new ArrayList<>();
     }
     
     // Returns an HC-04 violation if the session falls outside Mon-Fri 09:00-17:00.

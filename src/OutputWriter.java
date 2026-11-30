@@ -143,10 +143,47 @@ public class OutputWriter {
         };
     }
 
-    // Formats the weekly timetable of the given year group;
-    // returns null for now, to be implemented in a later version.
+    // Formats the weekly timetable of the given year group: a day/hour grid, then the
+    // course code and title, instructor and room of every session.
     public String formatYearTimetable(int yearGroup) {
-        return null;
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== WEEKLY TIMETABLE - YEAR ").append(yearGroup).append(" ===\n");
+        List<Assignment> list = timetable.getAssignmentsForYear(yearGroup);
+        if (list.isEmpty()) {
+            sb.append("No sessions scheduled for this year group.\n");
+            return sb.toString();
+        }
+
+        sb.append(String.format("%-12s", "Time"));
+        for (Day day : Day.values()) {
+            sb.append(String.format("%-18s", day));
+        }
+        sb.append("\n");
+        for (int hour = 9; hour < 17; hour++) {
+            sb.append(String.format("%-12s", String.format("%02d:00-%02d:00", hour, hour + 1)));
+            for (Day day : Day.values()) {
+                String cell = "-";
+                for (Assignment assignment : list) {
+                    if (assignment.covers(new TimeSlot(day, hour))) {
+                        cell = assignment.getSession().getLabel() + " " + assignment.getRoom().getId();
+                    }
+                }
+                sb.append(String.format("%-18s", cell));
+            }
+            sb.append("\n");
+        }
+
+        sb.append("\n");
+        for (Assignment assignment : list) {
+            Session session = assignment.getSession();
+            Course course = session.getCourse();
+            int startHour = assignment.getStart().getHour();
+            sb.append(String.format("%-10s %02d:00-%02d:00  %-10s %-24s %-20s %s%n",
+                    assignment.getStart().getDay(), startHour, startHour + session.getHours(),
+                    session.getLabel(), course.getTitle(), course.getInstructor().getName(),
+                    assignment.getRoom().getId()));
+        }
+        return sb.toString();
     }
 
     // Formats the list of all scheduled sessions;
@@ -155,10 +192,46 @@ public class OutputWriter {
         return null;
     }
 
-    // Formats the unscheduled sessions and soft-constraint warnings;
-    // returns null for now, to be implemented in a later version.
+    // Formats the unscheduled sessions and soft-constraint warnings (Screen 5).
     public String formatUnscheduled(List<Violation> warnings) {
-        return null;
+        StringBuilder sb = new StringBuilder();
+        List<UnscheduledSession> items = timetable.getUnscheduled();
+
+        sb.append("=== UNSCHEDULED SESSIONS ===\n");
+        if (items.isEmpty()) {
+            sb.append("No unscheduled sessions.\n");
+        } else {
+            sb.append(String.format("%-3s %-12s %-5s %-6s %-9s %-13s %s%n",
+                    "#", "Session", "Year", "Hours", "Students", "Problem type", "Reason"));
+            int number = 1;
+            for (UnscheduledSession item : items) {
+                Session session = item.getSession();
+                sb.append(String.format("%-3d %-12s %-5d %-6d %-9d %-13s %s%n", number++, session.getLabel(),
+                        session.getCourse().getYearGroup(), session.getHours(),
+                        session.getCourse().getStudentCount(), item.getProblemType(), item.getReason()));
+            }
+            for (UnscheduledSession item : items) {
+                String label = item.getSession().getLabel();
+                if (item.getProblemType() == ProblemType.NO_ROOM) {
+                    sb.append("\n").append(label)
+                            .append(": no suitable room. Use option 7 to generate a classroom request email.");
+                } else if (item.getProblemType() == ProblemType.CONSTRAINT) {
+                    sb.append("\n").append(label)
+                            .append(": blocked by a constraint. Please contact the coordinator to resolve it.");
+                }
+            }
+            sb.append("\n");
+        }
+
+        sb.append("\n=== SOFT-CONSTRAINT WARNINGS ===\n");
+        if (warnings.isEmpty()) {
+            sb.append("No warnings.\n");
+        } else {
+            for (Violation warning : warnings) {
+                sb.append("[WARN] ").append(warning.getRule().getCode()).append(": ").append(warning.getMessage()).append("\n");
+            }
+        }
+        return sb.toString();
     }
 
     // Formats a classroom request email draft for an unscheduled NO_ROOM session;
