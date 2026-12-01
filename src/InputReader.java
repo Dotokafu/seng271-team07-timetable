@@ -96,13 +96,12 @@ public abstract class InputReader {
         return number;
     }
 
-    // Adds a warning with the file name and, for a record, its line number.
+    // Adds a warning with its line number, or without one if the whole file fails.
     protected void addWarning(int lineNo, String message) {
-        String fileName = new File(filePath).getName();
         if (lineNo > 0) {
-            warnings.add(fileName + ", line " + lineNo + ": " + message + " -> record skipped");
+            warnings.add(String.format("%-8s %s", "line " + lineNo + ":", message));
         } else {
-            warnings.add(fileName + ": " + message + " -> file skipped");
+            warnings.add(message);
         }
     }
 

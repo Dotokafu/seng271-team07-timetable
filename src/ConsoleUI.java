@@ -1,5 +1,4 @@
 import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -68,6 +67,7 @@ public class ConsoleUI {
 
         System.out.println();
         System.out.println("=== LOAD INPUT DATA ===");
+        System.out.println();
 
         boolean missing = false;
         for (String path : new String[] { roomsFile, instructorsFile, coursesFile, requestsFile }) {
@@ -91,10 +91,10 @@ public class ConsoleUI {
         RequestReader requestReader = new RequestReader(requestsFile);
 
         List<InputReader> readers = List.of(roomReader, instructorReader, courseReader, requestReader);
-        List<String> warnings = new ArrayList<>();
+        int warningCount = 0;
         for (InputReader reader : readers) {
             reader.read(department);
-            warnings.addAll(reader.getWarnings());
+            warningCount += reader.getWarnings().size();
         }
 
         int mandatory = requestReader.getMandatoryCount();
@@ -105,17 +105,29 @@ public class ConsoleUI {
         printLoaded(requestsFile, (mandatory + preferred) + " requests loaded ("
                 + mandatory + " mandatory, " + preferred + " preferred)");
 
-        if (!warnings.isEmpty()) {
+        System.out.println();
+        if (warningCount == 0) {
+            System.out.println("Data loaded with 0 warnings.");
+        } else {
+            System.out.println("WARNINGS (" + warningCount + "): invalid records were skipped");
             System.out.println();
-            System.out.println("WARNINGS:");
-            for (String warning : warnings) {
-                System.out.println("   " + warning);
+            for (InputReader reader : readers) {
+                printWarnings(reader);
             }
         }
-
         System.out.println();
-        System.out.println("Data loaded with " + warnings.size() + (warnings.size() == 1 ? " warning." : " warnings."));
         waitForEnter();
+    }
+
+    // Prints the file name and warnings of one reader, if it has any.
+    private void printWarnings(InputReader reader) {
+        if (reader.getWarnings().isEmpty()) {
+            return;
+        }
+        System.out.println(new File(reader.getFilePath()).getName());
+        for (String warning : reader.getWarnings()) {
+            System.out.println("   " + warning);
+        }
     }
 
     // Prints one "Reading <file> ..... <result>" line of the load screen.
