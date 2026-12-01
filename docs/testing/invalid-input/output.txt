@@ -1,0 +1,57 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 4 rooms loaded
+Reading data/instructors.txt .... 5 instructors loaded
+Reading data/courses.csv ........ 10 courses loaded
+Reading data/constraints.txt .... 6 requests loaded (5 mandatory, 1 preferred)
+
+WARNINGS (9): invalid records were skipped
+
+rooms.csv
+   line 6:  invalid value "-20" for capacity (must be 0 or more)
+   line 7:  invalid room type "Studio" (expected Classroom or Laboratory)
+instructors.txt
+   line 7:  instructor ID and name cannot be empty
+   line 8:  slot hours out of range (09-17) in "MONDAY:09-20"
+courses.csv
+   line 12: invalid value "three" for theory hours
+   line 13: instructor "INST09" not found
+   line 14: expected 7 fields but found 5
+constraints.txt
+   line 6:  course "SENG499" not found in department
+   line 7:  slot hours out of range (09-17) in "MONDAY:07-10"
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

@@ -1,0 +1,9 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,Valid assignment,1,INST01,2,0,30
+TEST201,Instructor overlap,2,INST01,2,0,30
+TEST102,Year group overlap,1,INST02,2,0,30
+TEST301,First large class,3,INST03,2,0,80
+TEST401,Room overlap,4,INST04,2,0,80
+TEST202,Room capacity,2,INST02,2,0,120
+TEST302,Room type,3,INST04,2,2,30
+TEST402,All candidates exhausted,4,INST05,2,0,30

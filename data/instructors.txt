@@ -4,5 +4,3 @@ INST02;Dr. Ayse Demir;TUESDAY:13-17;None
 INST03;Dr. Mehmet Kaya;None;None
 INST04;Dr. Zeynep Celik;None;MONDAY:13-17
 INST05;Dr. Can Ozturk;THURSDAY:09-12;None
-INST06;;None;None
-INST07;Dr. Elif Sahin;MONDAY:09-20;None

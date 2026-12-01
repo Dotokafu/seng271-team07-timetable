@@ -1,0 +1,158 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 3 rooms loaded
+Reading data/instructors.txt .... 5 instructors loaded
+Reading data/courses.csv ........ 8 courses loaded
+Reading data/constraints.txt .... 5 requests loaded (5 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+[OK]   TEST101-T - [Mon 09:00-11:00] - A101  (fixed by request)
+[OK]   TEST301-T - [Tue 09:00-11:00] - H101  (fixed by request)
+[FAIL] TEST201-T - CONSTRAINT - Fixed time conflict: Instructor is busy at this time (HC-01)
+[FAIL] TEST102-T - CONSTRAINT - Fixed time conflict: Year group already has a class at this time (HC-03)
+[FAIL] TEST401-T - CONSTRAINT - Fixed time conflict: Room is already used at this time (HC-02)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST302-T - [Mon 09:00-11:00] - A102  (after 1 rejected attempt)
+[FAIL] TEST202-T - NO ROOM - no classroom with capacity >= 120 (HC-05)
+[FAIL] TEST402-T - CONSTRAINT - Instructor is unavailable at this time (HC-07)
+[FAIL] TEST302-L - NO ROOM - no laboratory in the room list (HC-06)
+
+--------------------------------------------------
+SUMMARY: Total sessions: 9 | Scheduled: 3 | Unscheduled: 6 | Warnings: 0
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 3
+Enter year group (1-4): 1
+
+*****************************************************************************************
+
+=== WEEKLY TIMETABLE - YEAR 1 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY
+------------------------------------------------------------------------------------------------------
+09:00-10:00 TEST101-T A101    -                 -                 -                 -
+10:00-11:00 TEST101-T A101    -                 -                 -                 -
+11:00-12:00 -                 -                 -                 -                 -
+12:00-13:00 -                 -                 -                 -                 -
+13:00-14:00 -                 -                 -                 -                 -
+14:00-15:00 -                 -                 -                 -                 -
+15:00-16:00 -                 -                 -                 -                 -
+16:00-17:00 -                 -                 -                 -                 -
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-11:00  TEST101-T  Valid assignment               Dr. Ahmet Yilmaz     A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 5
+
+*****************************************************************************************
+
+=== UNSCHEDULED SESSIONS ===
+#   Session      Year  Hours  Students  Problem type  Reason
+1   TEST201-T    2     2      30        CONSTRAINT    Fixed time conflict: Instructor is busy at this time (HC-01)
+2   TEST102-T    1     2      30        CONSTRAINT    Fixed time conflict: Year group already has a class at this time (HC-03)
+3   TEST401-T    4     2      80        CONSTRAINT    Fixed time conflict: Room is already used at this time (HC-02)
+4   TEST202-T    2     2      120       NO ROOM       no classroom with capacity >= 120 (HC-05)
+5   TEST402-T    4     2      30        CONSTRAINT    Instructor is unavailable at this time (HC-07)
+6   TEST302-L    3     2      30        NO ROOM       no laboratory in the room list (HC-06)
+
+TEST201-T: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST102-T: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST401-T: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST202-T: no suitable room. Use option 7 to generate a classroom request email.
+TEST402-T: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST302-L: no suitable room. Use option 7 to generate a classroom request email.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+Soft constraints are not checked yet.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

@@ -1,0 +1,4 @@
+roomId,type,capacity,unavailableSlots
+A101,Classroom,40,None
+A102,Classroom,40,None
+H101,Classroom,100,None
