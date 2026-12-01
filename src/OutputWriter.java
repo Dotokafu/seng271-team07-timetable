@@ -22,31 +22,11 @@ public class OutputWriter {
     // Formats a summary of the timetable generation results (Screen 3) from detailed scheduling results.
     public String formatGenerationReport(List<SchedulingResult> results) {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n");
-
-        sb.append("Step 1/2: Processing fixed-time requests...\n");
-        int fixedCount = 0;
-        for (SchedulingResult result : results) {
-            if (result.isFixed()) {
-                sb.append(formatResultLine(result)).append('\n');
-                fixedCount++;
-            }
-        }
-        if (fixedCount == 0) {
-            sb.append("  (none)\n");
-        }
-
-        sb.append("Step 2/2: Scheduling remaining sessions...\n");
-        int remainingCount = 0;
-        for (SchedulingResult result : results) {
-            if (!result.isFixed()) {
-                sb.append(formatResultLine(result)).append('\n');
-                remainingCount++;
-            }
-        }
-        if (remainingCount == 0) {
-            sb.append("  (none)\n");
-        }
+        sb.append("=== AUTOMATIC TIMETABLE GENERATION ===\n\n");
+        sb.append("--> Step 1/2: Processing fixed-time requests...\n\n");
+        sb.append(formatStep(results, true));
+        sb.append("--> Step 2/2: Scheduling remaining sessions...\n\n");
+        sb.append(formatStep(results, false));
 
         int scheduled = 0;
         for (SchedulingResult result : results) {
@@ -67,12 +47,26 @@ public class OutputWriter {
         return sb.toString();
     }
 
-    // Formats one placed or unscheduled SchedulingResult line.
-    private String formatResultLine(SchedulingResult result) {
-        if (result.isPlaced()) {
-            return formatPlacedLine(result.getAssignment(), result.getRejectedAttempts(), result.getNote());
+    // Formats the results of one step: placed sessions first, then failed ones.
+    private String formatStep(List<SchedulingResult> results, boolean fixed) {
+        StringBuilder placed = new StringBuilder();
+        StringBuilder failed = new StringBuilder();
+        for (SchedulingResult result : results) {
+            if (result.isFixed() != fixed) {
+                continue;
+            }
+            if (result.isPlaced()) {
+                placed.append(formatPlacedLine(result.getAssignment(), result.getRejectedAttempts(),
+                        result.getNote())).append('\n');
+            } else {
+                failed.append(formatFailedLine(result.getSession(), result.getProblem())).append('\n');
+            }
         }
-        return formatFailedLine(result.getSession(), result.getProblem());
+
+        if (placed.isEmpty() && failed.isEmpty()) {
+            return "(none)\n\n";
+        }
+        return placed.toString() + failed + "\n";
     }
 
     // Formats a successfully placed session line with optional note or rejected attempt count.
@@ -86,8 +80,7 @@ public class OutputWriter {
         String roomId = assignment.getRoom().getId();
 
         StringBuilder line = new StringBuilder(
-                String.format("[OK]   %-10s %-16s %-5s", label, time, roomId).stripTrailing()
-        );
+                String.format("[OK]   %s - [%s] - %s", label, time, roomId));
         if (note != null && !note.isEmpty()) {
             line.append("  (").append(note).append(')');
         } else if (rejectedAttempts > 0) {
@@ -99,8 +92,8 @@ public class OutputWriter {
 
     // Formats an unscheduled session failure line with its reason and problem type tag.
     private String formatFailedLine(Session session, UnscheduledSession problem) {
-        return String.format("[FAIL] %-10s %s [%s]", session.getLabel(), problem.getReason(),
-                problem.getProblemType());
+        return String.format("[FAIL] %s - %s - %s", session.getLabel(), problem.getProblemType(),
+                problem.getReason());
     }
 
     // Returns the 3-letter abbreviation of a working day.
@@ -131,6 +124,7 @@ public class OutputWriter {
             sb.append(String.format("%-18s", day));
         }
         sb.append("\n");
+        sb.append("-".repeat(102)).append("\n");
         for (int hour = 9; hour < 17; hour++) {
             sb.append(String.format("%-12s", String.format("%02d:00-%02d:00", hour, hour + 1)));
             for (Day day : Day.values()) {
@@ -145,7 +139,7 @@ public class OutputWriter {
             sb.append("\n");
         }
 
-        sb.append("\n");
+        sb.append("-".repeat(102)).append("\n");
         for (Assignment assignment : list) {
             Session session = assignment.getSession();
             Course course = session.getCourse();

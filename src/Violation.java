@@ -24,9 +24,9 @@ public class Violation {
         return rule.isHard();
     }
 
-    // Returns the text shown to the user, e.g. "HC-07: Instructor is unavailable at this time."
+    // Returns the text shown to the user, e.g. "Instructor is unavailable at this time (HC-07)"
     @Override
     public String toString() {
-        return rule.getCode() + ": " + message;
+        return message + " (" + rule.getCode() + ")";
     }
 }

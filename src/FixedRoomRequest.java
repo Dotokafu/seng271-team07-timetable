@@ -29,6 +29,6 @@ public class FixedRoomRequest extends SpecialRequest {
         if (room.getId().equals(this.room.getId())) {
             return null;
         }
-        return new Violation(Rule.FIXED_ROOM, "Session must use room " + this.room.getId() + ".");
+        return new Violation(Rule.FIXED_ROOM, "Session must use room " + this.room.getId());
     }
 }
