@@ -17,10 +17,15 @@ From the repository root:
     javac -d out src/*.java
     java -cp out Main
 
-For VS Code users: 
+For VS Code users:
 1. Install the **Extension Pack for Java** extension.
 2. Open the repository root folder (File → Open Folder).
 3. Open `src/Main.java` and click **Run** above the `main` method.
+
+The program reads the `data/` folder of the directory it is started from. To run a test data set, compile from the repository root and start the program inside the test folder:
+
+    cd docs/testing/rule-conflicts
+    java -cp ../../../out Main
 
 ## Input Files
 The application reads four files from the `data/` folder (formats are described in SRS v2, Section 5):
@@ -53,7 +58,7 @@ To be added in a later version.
 ## Repository Structure
     docs/requirements/   SRS versions
     docs/design/         SDD versions and diagram source files
-    docs/testing/        Test results
+    docs/testing/        Test data, outputs and test results
     docs/checkpoints/    Checkpoint reports
     data/                Input files
     src/                 Java source code
@@ -65,12 +70,14 @@ To be added in a later version.
 | Code v1 | code-v1 | 08.11.2026 | Project skeleton and main menu |
 | Code v2 | code-v2 | 22.11.2026 | Input file processing and object management |
 | Code v3 | code-v3 | 29.11.2026 | Initial automatic scheduling algorithm and conflict detection |
+| Code v4 | code-v4 | 02.12.2026 | Weekly timetable by year group, unscheduled sessions report and rule tests |
 
 ## Known Limitations
-- Code v3 loads the input files (option 1) and generates the timetable (option 2); options 3 to 8 still print "not implemented yet".
-- Soft constraints (SC-01 to SC-03) are not checked yet; they are planned for Code v4.
+- Code v4 supports options 1, 2, 3 and 5; options 4, 6, 7 and 8 still print "not implemented yet".
+- Soft constraints (SC-01 to SC-03) are not checked yet; they are planned for Code v5.
 
 ## Documents
 - SRS: docs/requirements/
 - SDD: docs/design/
-- Test results: docs/testing/Test-Results.pdf
+- Test data and outputs: docs/testing/ (see docs/testing/README.md)
+- Test results: docs/testing/Test-Results.pdf (planned for Week 12)
