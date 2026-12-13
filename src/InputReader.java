@@ -4,6 +4,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 // Base class for reading an input file and collecting warnings for invalid lines.
 public abstract class InputReader {
@@ -127,7 +128,7 @@ public abstract class InputReader {
 
             Day day;
             try {
-                day = Day.valueOf(parts[0].trim().toUpperCase());
+                day = Day.valueOf(parts[0].trim().toUpperCase(Locale.ENGLISH));
             } catch (IllegalArgumentException e) {
                 addWarning(lineNo, "invalid day \"" + parts[0] + "\" in slot definition");
                 return null;

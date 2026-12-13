@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 // Reads special scheduling requests from constraints.txt and adds valid requests to the department.
 public class RequestReader extends InputReader {
@@ -36,8 +37,8 @@ public class RequestReader extends InputReader {
             }
 
             String targetCode = fields[0];
-            String requestType = fields[1].toUpperCase();
-            String priority = fields[2].toUpperCase();
+            String requestType = fields[1].toUpperCase(Locale.ENGLISH);
+            String priority = fields[2].toUpperCase(Locale.ENGLISH);
             String value = fields[3];
 
             boolean mandatory;
@@ -47,6 +48,11 @@ public class RequestReader extends InputReader {
                 mandatory = false;
             } else {
                 addWarning(lineNo, "invalid priority \"" + priority + "\" (expected MANDATORY or PREFERRED)");
+                continue;
+            }
+
+            if (!mandatory && isMandatoryOnly(requestType)) {
+                addWarning(lineNo, requestType + " must be MANDATORY");
                 continue;
             }
 
@@ -70,6 +76,12 @@ public class RequestReader extends InputReader {
                 }
             }
         }
+    }
+
+    // Returns true if the request type can only be MANDATORY; only LAB_BEFORE_THEORY can be PREFERRED.
+    private boolean isMandatoryOnly(String requestType) {
+        return requestType.equals("FIXED_TIME") || requestType.equals("FIXED_ROOM")
+                || requestType.equals("INSTRUCTOR_UNAVAILABLE");
     }
 
     // Returns the course and session type of a target like SENG301-T; returns null with a warning if invalid.
@@ -97,11 +109,19 @@ public class RequestReader extends InputReader {
         return new CourseAndSessionType(course, sessionType, hours);
     }
 
-    // Adds a FIXED_TIME request; the time range must be one range as long as the session.
+    // Adds a FIXED_TIME request; the time range must be one range as long as the session
+    // and a session can have only one FIXED_TIME request.
     private boolean handleFixedTime(Department department, String targetCode, boolean mandatory, String value, int lineNo) {
         CourseAndSessionType target = parseTargetSession(department, targetCode, lineNo);
         if (target == null) {
             return false;
+        }
+
+        for (FixedTimeRequest request : department.getFixedTimeRequests()) {
+            if (request.getCourse() == target.course && request.getSessionType() == target.sessionType) {
+                addWarning(lineNo, targetCode + " already has a FIXED_TIME request");
+                return false;
+            }
         }
 
         if (value.isEmpty() || value.equalsIgnoreCase("None") || value.contains("|")) {
@@ -172,7 +192,7 @@ public class RequestReader extends InputReader {
         } else {
             Day day;
             try {
-                day = Day.valueOf(value.trim().toUpperCase());
+                day = Day.valueOf(value.trim().toUpperCase(Locale.ENGLISH));
             } catch (IllegalArgumentException e) {
                 addWarning(lineNo, "invalid day \"" + value + "\" for INSTRUCTOR_UNAVAILABLE");
                 return false;
