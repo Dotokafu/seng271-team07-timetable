@@ -24,17 +24,17 @@ public class Timetable {
         assignments.add(newAssignment);
     }
 
-    // Moves the session to a new start slot and room by replacing its assignment;
-    // to be implemented in a later version.
+    // Moves a placed session to a new start slot and room by replacing its assignment.
     public void move(Session session, TimeSlot newStart, Room newRoom) {
-
+        int index = assignments.indexOf(findAssignment(session));
+        assignments.set(index, new Assignment(session, newStart, newRoom));
     }
 
-    // Removes the session's assignment and adds it to the unscheduled list as
-    // REMOVED;
-    // to be implemented in a later version.
+    // Removes the assignment of a placed session and adds the session to the
+    // unscheduled list as REMOVED.
     public void remove(Session session) {
-
+        assignments.remove(findAssignment(session));
+        addUnscheduled(new UnscheduledSession(session, ProblemType.REMOVED, "Removed by the coordinator"));
     }
 
     // Returns the assignment of the given session, or null if it is not placed.

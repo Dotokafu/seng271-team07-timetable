@@ -90,10 +90,17 @@ public class ConstraintChecker {
         return new ArrayList<>();
     }
     
-    // Returns the hard-rule violations of moving the session to a new slot and room;
-    // returns an empty list for now, to be implemented in a later version.
+    // Returns the hard-rule violations of moving a placed session to a new slot and room.
+    // The current assignment is taken out during the check, so the session does not
+    // conflict with itself.
     public List<Violation> checkMove(Session session, TimeSlot newStart, Room newRoom) {
-        return new ArrayList<>();
+        List<Assignment> assignments = timetable.getAssignments();
+        Assignment current = timetable.findAssignment(session);
+        int index = assignments.indexOf(current);
+        assignments.remove(index);
+        List<Violation> violations = checkHard(session, newStart, newRoom);
+        assignments.add(index, current);
+        return violations;
     }
    
     // Returns the soft-rule warnings of the whole timetable, shown after generation;
