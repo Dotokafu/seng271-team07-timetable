@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
@@ -29,14 +30,15 @@ public class OutputWriter {
         sb.append(formatStep(results, false));
 
         int scheduled = 0;
+        int warnings = 0;
         for (SchedulingResult result : results) {
             if (result.isPlaced()) {
                 scheduled++;
             }
+            warnings += result.getWarnings().size();
         }
         int total = results.size();
         int unscheduled = total - scheduled;
-        int warnings = 0;
 
         sb.append("--------------------------------------------------\n");
         sb.append("SUMMARY: Total sessions: ").append(total)
@@ -58,6 +60,10 @@ public class OutputWriter {
             if (result.isPlaced()) {
                 placed.append(formatPlacedLine(result.getAssignment(), result.getRejectedAttempts(),
                         result.getNote())).append('\n');
+                for (Violation warning : result.getWarnings()) {
+                    placed.append("[WARN] ").append(warning.getRule().getCode())
+                            .append(": ").append(warning.getMessage()).append('\n');
+                }
             } else {
                 failed.append(formatFailedLine(result.getSession(), result.getProblem())).append('\n');
             }
@@ -171,10 +177,32 @@ public class OutputWriter {
         return "\nNot scheduled for Year " + yearGroup + ": " + sb + "see option 5\n";
     }
 
-    // Formats the list of all scheduled sessions;
-    // returns null for now, to be implemented in a later version.
+    // Formats the list of all scheduled sessions sorted by day and start hour.
     public String formatAllAssignments() {
-        return null;
+        StringBuilder sb = new StringBuilder();
+        sb.append("=== ALL SCHEDULED SESSIONS ===\n");
+        List<Assignment> list = new ArrayList<>(timetable.getAssignments());
+        if (list.isEmpty()) {
+            sb.append("No scheduled sessions.\n");
+            return sb.toString();
+        }
+        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay())
+                .thenComparingInt(a -> a.getStart().getHour())
+                .thenComparing(a -> a.getSession().getLabel()));
+        sb.append(String.format("%-3s %-10s %-13s %-10s %-5s %-20s %s%n",
+                "#", "Day", "Time", "Session", "Year", "Instructor", "Room"));
+        int number = 1;
+        for (Assignment assignment : list) {
+            Session session = assignment.getSession();
+            Course course = session.getCourse();
+            int startHour = assignment.getStart().getHour();
+            String time = String.format("%02d:00-%02d:00", startHour, startHour + session.getHours());
+            sb.append(String.format("%-3d %-10s %-13s %-10s %-5d %-20s %s%n",
+                    number++, assignment.getStart().getDay(), time, session.getLabel(),
+                    course.getYearGroup(), course.getInstructor().getName(),
+                    assignment.getRoom().getId()));
+        }
+        return sb.toString();
     }
 
     // Formats the unscheduled sessions and soft-constraint warnings (Screen 5).
@@ -210,7 +238,7 @@ public class OutputWriter {
 
         sb.append("\n=== SOFT-CONSTRAINT WARNINGS ===\n");
         if (warnings.isEmpty()) {
-            sb.append("Soft constraints are not checked yet.\n");
+            sb.append("No warnings.\n");
         } else {
             for (Violation warning : warnings) {
                 sb.append("[WARN] ").append(warning.getRule().getCode()).append(": ").append(warning.getMessage()).append("\n");
