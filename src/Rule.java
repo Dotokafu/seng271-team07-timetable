@@ -4,7 +4,7 @@ public enum Rule {
     ROOM_BUSY("HC-02", "Room is already used at this time", true, true),
     YEAR_GROUP_BUSY("HC-03", "Year group already has a class at this time", true, false),
     WORKING_HOURS("HC-04", "Session exceeds working hours (09:00-17:00)", true, false),
-    ROOM_CAPACITY("HC-05", "No room with enough capacity", true, true),
+    ROOM_CAPACITY("HC-05", "Room capacity is too small", true, true),
     ROOM_TYPE("HC-06", "Room type does not match session", true, true),
     INSTRUCTOR_UNAVAILABLE("HC-07", "Instructor is unavailable at this time", true, false),
     FIXED_TIME("HC-08", "Fixed-time request could not be met", true, false),

@@ -1,5 +1,6 @@
 import java.io.File;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 // Console menu interface for interacting with the timetable management system.
@@ -203,10 +204,83 @@ public class ConsoleUI {
         waitForEnter();
     }
 
-    // Allows the coordinator to move or remove a scheduled session;
-    // to be implemented in a later version.
+    // Allows the coordinator to move or remove a scheduled session (Screen 6).
     private void modifyOrRemove() {
-        System.out.println("Modify or remove an assignment: not implemented yet.");
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
+        System.out.println("\n=== MODIFY OR REMOVE AN ASSIGNMENT ===");
+        System.out.println("Leave an answer blank to cancel.\n");
+
+        Session session = readSession();
+        if (session == null) {
+            System.out.println("Cancelled. No change was made.");
+        } else if (timetable.findAssignment(session) == null) {
+            System.out.println(session.getLabel() + " is not scheduled, so it cannot be modified (see option 5).");
+        } else {
+            System.out.println("Current assignment: " + output.formatAssignment(timetable.findAssignment(session)));
+            System.out.println("\n1. Move   2. Remove   0. Cancel");
+            int action = -1;
+            while (action == -1) {
+                action = readInt("Select an option: ", 0, 2);
+            }
+            System.out.println();
+            switch (action) {
+                case 1 -> moveSession(session);
+                case 2 -> removeSession(session);
+                case 0 -> System.out.println("Cancelled. No change was made.");
+            }
+        }
+        System.out.println();
+        waitForEnter();
+    }
+
+    // Asks for a new day, hour and room until the session is moved or the user stops.
+    private void moveSession(Session session) {
+        boolean tryAgain = true;
+        while (tryAgain) {
+            Day day = readDay();
+            int hour = day == null ? -1 : readHour();
+            Room room = hour == -1 ? null : readRoom();
+            if (room == null) {
+                System.out.println("Cancelled. No change was made.");
+                return;
+            }
+            tryAgain = !applyMove(session, new TimeSlot(day, hour), room)
+                    && readYesNo("Try another option? (y/n): ");
+            if (tryAgain) {
+                System.out.println();
+            }
+        }
+    }
+
+    // Moves the session if no hard constraint is broken; returns false if the move is rejected.
+    private boolean applyMove(Session session, TimeSlot start, Room room) {
+        System.out.println("\nChecking hard constraints...");
+        List<Violation> violations = checker.checkMove(session, start, room);
+        if (!violations.isEmpty()) {
+            for (Violation violation : violations) {
+                System.out.println("   [X] " + violation);
+            }
+            System.out.println("Modification REJECTED. The current assignment is kept.");
+            return false;
+        }
+        System.out.println("   [OK] All hard constraints satisfied.");
+        timetable.move(session, start, room);
+        System.out.println("Assignment updated: " + output.formatAssignment(timetable.findAssignment(session)));
+        return true;
+    }
+
+    // Removes the session from the timetable after a confirmation.
+    private void removeSession(Session session) {
+        if (readYesNo("Remove " + session.getLabel() + " from the timetable? (y/n): ")) {
+            timetable.remove(session);
+            System.out.println(session.getLabel() + " was removed. It is now listed under option 5.");
+        } else {
+            System.out.println("Cancelled. No change was made.");
+        }
     }
 
     // Generates and saves a classroom request email draft for a NO_ROOM session;
@@ -219,6 +293,82 @@ public class ConsoleUI {
     // to be implemented in a later version.
     private void saveTimetable() {
         System.out.println("Save timetable and reports: not implemented yet.");
+    }
+
+    // Reads a line in upper case; returns an empty text if it is blank or the input has ended.
+    private String readText(String prompt) {
+        System.out.print(prompt);
+        if (!scanner.hasNextLine()) {
+            System.out.println();
+            return "";
+        }
+        return scanner.nextLine().trim().toUpperCase(Locale.ENGLISH);
+    }
+
+    // Asks for a session label until it is found; returns null if the answer is blank.
+    private Session readSession() {
+        String label = readText("Session (e.g. SENG203-L): ");
+        while (!label.isEmpty()) {
+            Session session = department.findSession(label);
+            if (session != null) {
+                return session;
+            }
+            System.out.println("Session " + label + " not found.");
+            label = readText("Session (e.g. SENG203-L): ");
+        }
+        return null;
+    }
+
+    // Asks for a day, short or full name, until it is valid; returns null if the answer is blank.
+    private Day readDay() {
+        String text = readText("New day (Mon-Fri): ");
+        while (!text.isEmpty()) {
+            for (Day day : Day.values()) {
+                if (text.length() >= 3 && day.name().startsWith(text)) {
+                    return day;
+                }
+            }
+            System.out.println("Please enter a day from Mon to Fri.");
+            text = readText("New day (Mon-Fri): ");
+        }
+        return null;
+    }
+
+    // Asks for a start hour such as 13 or 13:00 until it is valid; returns -1 if the answer is blank.
+    private int readHour() {
+        String text = readText("New start time (09:00-16:00): ");
+        while (!text.isEmpty()) {
+            if (text.matches("(0?9|1[0-6])(:00)?")) {
+                return Integer.parseInt(text.replace(":00", ""));
+            }
+            System.out.println("Please enter a full hour between 09:00 and 16:00.");
+            text = readText("New start time (09:00-16:00): ");
+        }
+        return -1;
+    }
+
+    // Asks for a room ID until it is found; returns null if the answer is blank.
+    private Room readRoom() {
+        String id = readText("New room: ");
+        while (!id.isEmpty()) {
+            Room room = department.findRoom(id);
+            if (room != null) {
+                return room;
+            }
+            System.out.println("Room " + id + " not found.");
+            id = readText("New room: ");
+        }
+        return null;
+    }
+
+    // Asks a yes/no question until it is answered; a blank answer means no.
+    private boolean readYesNo(String prompt) {
+        String answer = readText(prompt);
+        while (!answer.isEmpty() && !answer.equals("Y") && !answer.equals("N")) {
+            System.out.println("Please enter y or n.");
+            answer = readText(prompt);
+        }
+        return answer.equals("Y");
     }
 
     // Reads an integer within [min, max]; returns -1 if it is invalid and 0 (exit) if the input has ended.

@@ -71,16 +71,7 @@ public class OutputWriter {
 
     // Formats a successfully placed session line with optional note or rejected attempt count.
     private String formatPlacedLine(Assignment assignment, int rejectedAttempts, String note) {
-        Session session = assignment.getSession();
-        String label = session.getLabel();
-        String day = shortDay(assignment.getStart().getDay());
-        int startHour = assignment.getStart().getHour();
-        int endHour = startHour + session.getHours();
-        String time = String.format("%s %02d:00-%02d:00", day, startHour, endHour);
-        String roomId = assignment.getRoom().getId();
-
-        StringBuilder line = new StringBuilder(
-                String.format("[OK]   %s - [%s] - %s", label, time, roomId));
+        StringBuilder line = new StringBuilder("[OK]   " + formatAssignment(assignment));
         if (note != null && !note.isEmpty()) {
             line.append("  (").append(note).append(')');
         } else if (rejectedAttempts > 0) {
@@ -88,6 +79,15 @@ public class OutputWriter {
                     .append(rejectedAttempts == 1 ? " rejected attempt)" : " rejected attempts)");
         }
         return line.toString();
+    }
+
+    // Formats an assignment in one line, e.g. "SENG203-L - [Fri 09:00-11:00] - B202".
+    public String formatAssignment(Assignment assignment) {
+        Session session = assignment.getSession();
+        int startHour = assignment.getStart().getHour();
+        return String.format("%s - [%s %02d:00-%02d:00] - %s", session.getLabel(),
+                shortDay(assignment.getStart().getDay()), startHour, startHour + session.getHours(),
+                assignment.getRoom().getId());
     }
 
     // Formats an unscheduled session failure line with its reason and problem type tag.
