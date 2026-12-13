@@ -71,10 +71,12 @@ To be added in a later version.
 | Code v2 | code-v2 | 22.11.2026 | Input file processing and object management |
 | Code v3 | code-v3 | 29.11.2026 | Initial automatic scheduling algorithm and conflict detection |
 | Code v4 | code-v4 | 02.12.2026 | Weekly timetable by year group, unscheduled sessions report and rule tests |
+| Code v5 | code-v5 | 13.12.2026 | Soft constraints, moving and removing assignments, list of all scheduled sessions |
 
 ## Known Limitations
-- Code v4 supports options 1, 2, 3 and 5; options 4, 6, 7 and 8 still print "not implemented yet".
-- Soft constraints (SC-01 to SC-03) are not checked yet; they are planned for Code v5.
+- Options 7 and 8 still print "not implemented yet"; they are planned for Code v6.
+- If no place without a warning is found, the session is placed at the first valid place, not at the one with the fewest warnings.
+- A removed session can only be placed again by generating the timetable again (option 2), which also resets the other manual changes.
 
 ## Documents
 - SRS: docs/requirements/
