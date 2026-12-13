@@ -262,7 +262,8 @@ public class ConsoleUI {
         }
     }
 
-    // Moves the session if no hard constraint is broken; returns false if the move is rejected.
+    // Moves the session if no hard constraint is broken and the user accepts the soft-constraint
+    // warnings; returns false if the session is not moved.
     private boolean applyMove(Session session, TimeSlot start, Room room) {
         System.out.println("\nChecking hard constraints...");
         List<Violation> violations = checker.checkMove(session, start, room);
@@ -274,6 +275,14 @@ public class ConsoleUI {
             return false;
         }
         System.out.println("   [OK] All hard constraints satisfied.");
+        List<Violation> warnings = checker.checkSoft(session, start);
+        for (Violation warning : warnings) {
+            System.out.println("   [WARN] " + warning.getRule().getCode() + ": " + warning.getMessage());
+        }
+        if (!warnings.isEmpty() && !readYesNo("Apply the change anyway? (y/n): ")) {
+            System.out.println("The current assignment is kept.");
+            return false;
+        }
         timetable.move(session, start, room);
         System.out.println("Assignment updated: " + output.formatAssignment(timetable.findAssignment(session)));
         return true;

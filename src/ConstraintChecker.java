@@ -87,26 +87,14 @@ public class ConstraintChecker {
     }
     
     // Returns the soft-rule warnings (SC-01 to SC-03) of placing the session at this slot.
+    // The current assignment of the session is ignored, so a move can be checked as well.
     public List<Violation> checkSoft(Session session, TimeSlot start) {
         List<Violation> warnings = new ArrayList<>();
         Course course = session.getCourse();
 
-        if (session.getType() == SessionType.LAB && !course.isLabBeforeTheoryAllowed()) {
-            for (Session other : course.getSessions()) {
-                if (other.getType() == SessionType.THEORY) {
-                    Assignment theory = timetable.findAssignment(other);
-                    if (theory != null) {
-                        int labDay = start.getDay().ordinal();
-                        int theoryDay = theory.getStart().getDay().ordinal();
-                        int theoryEndHour = theory.getStart().getHour() + other.getHours();
-                        if (labDay < theoryDay || (labDay == theoryDay && start.getHour() < theoryEndHour)) {
-                            warnings.add(new Violation(Rule.LAB_BEFORE_THEORY,
-                                    session.getLabel() + " is scheduled before " + other.getLabel() + "."));
-                        }
-                    }
-                    break;
-                }
-            }
+        Violation orderWarning = checkTheoryBeforeLab(session, start);
+        if (orderWarning != null) {
+            warnings.add(orderWarning);
         }
 
         Instructor instructor = course.getInstructor();
@@ -120,7 +108,7 @@ public class ConstraintChecker {
             }
         }
 
-        int gaps = countGaps(course.getYearGroup(), start, session.getHours());
+        int gaps = countGaps(session, start);
         if (gaps >= 2) {
             warnings.add(new Violation(Rule.YEAR_GROUP_GAP,
                     "Year " + course.getYearGroup() + " has a " + gaps + "-hour gap on " + start.getDay() + "."));
@@ -176,14 +164,46 @@ public class ConstraintChecker {
         return violations;
     }
 
-    // Returns the longest run of empty hours between the classes of a year group on the day of
-    // the given block, counting the block itself as occupied.
-    private int countGaps(int yearGroup, TimeSlot blockStart, int blockHours) {
+    // Returns an SC-01 warning if the lab of the course would start before its theory ends.
+    private Violation checkTheoryBeforeLab(Session session, TimeSlot start) {
+        Course course = session.getCourse();
+        if (course.isLabBeforeTheoryAllowed()) {
+            return null;
+        }
+        for (Session other : course.getSessions()) {
+            Assignment placed = timetable.findAssignment(other);
+            if (other.getType() == session.getType() || placed == null) {
+                continue;
+            }
+            boolean isLab = session.getType() == SessionType.LAB;
+            Session lab = isLab ? session : other;
+            Session theory = isLab ? other : session;
+            TimeSlot labStart = isLab ? start : placed.getStart();
+            TimeSlot theoryStart = isLab ? placed.getStart() : start;
+            int days = labStart.getDay().compareTo(theoryStart.getDay());
+            if (days < 0 || (days == 0 && labStart.getHour() < theoryStart.getHour() + theory.getHours())) {
+                return new Violation(Rule.LAB_BEFORE_THEORY,
+                        lab.getLabel() + " is scheduled before " + theory.getLabel() + ".");
+            }
+        }
+        return null;
+    }
+
+    // Returns the longest run of empty hours between the classes of the year group on that day
+    // if the session is placed at this slot.
+    private int countGaps(Session session, TimeSlot start) {
+        Assignment candidate = new Assignment(session, start, null);
         int longest = 0;
         int lastOccupied = -1;
         for (int hour = 9; hour < 17; hour++) {
-            boolean inBlock = hour >= blockStart.getHour() && hour < blockStart.getHour() + blockHours;
-            if (inBlock || timetable.isYearGroupBusy(yearGroup, new TimeSlot(blockStart.getDay(), hour))) {
+            TimeSlot slot = new TimeSlot(start.getDay(), hour);
+            boolean occupied = candidate.covers(slot);
+            for (Assignment other : timetable.getAssignmentsForYear(session.getCourse().getYearGroup())) {
+                if (other.getSession() != session && other.covers(slot)) {
+                    occupied = true;
+                }
+            }
+            if (occupied) {
                 if (lastOccupied != -1) {
                     longest = Math.max(longest, hour - lastOccupied - 1);
                 }
