@@ -1,0 +1,308 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 3 rooms loaded
+Reading data/instructors.txt .... 2 instructors loaded
+Reading data/courses.csv ........ 3 courses loaded
+Reading data/constraints.txt .... 0 requests loaded (0 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+(none)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST101-T - [Mon 09:00-11:00] - A101
+[OK]   TEST102-T - [Tue 09:00-11:00] - A101  (after 1 rejected attempt)
+[OK]   TEST201-T - [Wed 09:00-11:00] - A101  (after 2 rejected attempts)
+[OK]   TEST201-L - [Thu 09:00-11:00] - B201  (after 2 rejected attempts)
+
+--------------------------------------------------
+SUMMARY: Total sessions: 4 | Scheduled: 4 | Unscheduled: 0 | Warnings: 0
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST102-T
+Current assignment: TEST102-T - [Tue 09:00-11:00] - A101
+
+1. Move   2. Remove   0. Cancel
+Select an option: 1
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 9
+New room: A101
+
+Checking hard constraints...
+   [X] Room is already used at this time (HC-02)
+   [X] Year group already has a class at this time (HC-03)
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 11
+New room: A102
+
+Checking hard constraints...
+   [X] Room capacity is too small (HC-05)
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 11
+New room: A101
+
+Checking hard constraints...
+   [OK] All hard constraints satisfied.
+Assignment updated: TEST102-T - [Mon 11:00-13:00] - A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST102-T
+Current assignment: TEST102-T - [Mon 11:00-13:00] - A101
+
+1. Move   2. Remove   0. Cancel
+Select an option: 1
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 14
+New room: A101
+
+Checking hard constraints...
+   [OK] All hard constraints satisfied.
+   [WARN] SC-03: Year 1 has a 3-hour gap on MONDAY.
+Apply the change anyway? (y/n): n
+The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 14
+New room: A101
+
+Checking hard constraints...
+   [OK] All hard constraints satisfied.
+   [WARN] SC-03: Year 1 has a 3-hour gap on MONDAY.
+Apply the change anyway? (y/n): y
+Assignment updated: TEST102-T - [Mon 14:00-16:00] - A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST201-L
+Current assignment: TEST201-L - [Thu 09:00-11:00] - B201
+
+1. Move   2. Remove   0. Cancel
+Select an option: 2
+
+Remove TEST201-L from the timetable? (y/n): y
+TEST201-L was removed. It is now listed under option 5.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST201-L
+TEST201-L is not scheduled, so it cannot be modified (see option 5).
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 3
+Enter year group (1-4): 1
+
+*****************************************************************************************
+
+=== WEEKLY TIMETABLE - YEAR 1 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY
+------------------------------------------------------------------------------------------------------
+09:00-10:00 TEST101-T A101    -                 -                 -                 -
+10:00-11:00 TEST101-T A101    -                 -                 -                 -
+11:00-12:00 -                 -                 -                 -                 -
+12:00-13:00 -                 -                 -                 -                 -
+13:00-14:00 -                 -                 -                 -                 -
+14:00-15:00 TEST102-T A101    -                 -                 -                 -
+15:00-16:00 TEST102-T A101    -                 -                 -                 -
+16:00-17:00 -                 -                 -                 -                 -
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-11:00  TEST101-T  First class                    Dr. Ahmet Yilmaz     A101
+MONDAY     14:00-16:00  TEST102-T  Moved class                    Dr. Ayse Demir       A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 5
+
+*****************************************************************************************
+
+=== UNSCHEDULED SESSIONS ===
+#   Session      Year  Hours  Students  Problem type  Reason
+1   TEST201-L    2     2      40        REMOVED       Removed by the coordinator
+
+
+=== SOFT-CONSTRAINT WARNINGS ===
+[WARN] SC-03: Year 1 has a 3-hour gap on MONDAY.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

@@ -99,6 +99,8 @@ Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY      
 ------------------------------------------------------------------------------------------------------
 MONDAY     09:00-11:00  TEST101-T  Valid assignment               Dr. Ahmet Yilmaz     A101
 
+Not scheduled for Year 1: TEST102-T (2 h), see option 5
+
 Press Enter to return to the main menu...
 
 *****************************************************************************************
@@ -136,7 +138,7 @@ TEST402-T: blocked by a constraint. Please contact the coordinator to resolve it
 TEST302-L: no suitable room. Use option 7 to generate a classroom request email.
 
 === SOFT-CONSTRAINT WARNINGS ===
-Soft constraints are not checked yet.
+No warnings.
 
 Press Enter to return to the main menu...
 

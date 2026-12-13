@@ -1,0 +1,190 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 3 rooms loaded
+Reading data/instructors.txt .... 5 instructors loaded
+Reading data/courses.csv ........ 9 courses loaded
+Reading data/constraints.txt .... 8 requests loaded (7 mandatory, 1 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+[OK]   TEST101-T - [Mon 09:00-10:00] - A101  (fixed by request)
+[OK]   TEST102-T - [Mon 13:00-14:00] - A101  (fixed by request)
+[WARN] SC-03: Year 1 has a 3-hour gap on MONDAY.
+[OK]   TEST201-T - [Tue 09:00-10:00] - A101  (fixed by request)
+[OK]   TEST202-T - [Tue 11:00-12:00] - A101  (fixed by request)
+[OK]   TEST203-T - [Tue 13:00-14:00] - A101  (fixed by request)
+[OK]   TEST301-L - [Mon 09:00-11:00] - B201  (fixed by request)
+[OK]   TEST302-L - [Mon 11:00-13:00] - B201  (fixed by request)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST301-T - [Tue 09:00-11:00] - A102  (after 14 rejected attempts)
+[WARN] SC-01: TEST301-L is scheduled before TEST301-T.
+[OK]   TEST302-T - [Wed 09:00-11:00] - A101  (after 4 rejected attempts)
+[OK]   TEST401-T - [Tue 13:00-15:00] - A102  (after 12 rejected attempts)
+[OK]   TEST402-T - [Mon 09:00-11:00] - A102  (after 16 rejected attempts)
+[WARN] SC-02: TEST402-T is placed outside Dr. Can Ozturk's preferred hours.
+
+--------------------------------------------------
+SUMMARY: Total sessions: 11 | Scheduled: 11 | Unscheduled: 0 | Warnings: 3
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 3
+Enter year group (1-4): 1
+
+*****************************************************************************************
+
+=== WEEKLY TIMETABLE - YEAR 1 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY
+------------------------------------------------------------------------------------------------------
+09:00-10:00 TEST101-T A101    -                 -                 -                 -
+10:00-11:00 -                 -                 -                 -                 -
+11:00-12:00 -                 -                 -                 -                 -
+12:00-13:00 -                 -                 -                 -                 -
+13:00-14:00 TEST102-T A101    -                 -                 -                 -
+14:00-15:00 -                 -                 -                 -                 -
+15:00-16:00 -                 -                 -                 -                 -
+16:00-17:00 -                 -                 -                 -                 -
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-10:00  TEST101-T  Three hour gap first           Dr. Ahmet Yilmaz     A101
+MONDAY     13:00-14:00  TEST102-T  Three hour gap second          Dr. Ahmet Yilmaz     A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 3
+Enter year group (1-4): 2
+
+*****************************************************************************************
+
+=== WEEKLY TIMETABLE - YEAR 2 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY
+------------------------------------------------------------------------------------------------------
+09:00-10:00 -                 TEST201-T A101    -                 -                 -
+10:00-11:00 -                 -                 -                 -                 -
+11:00-12:00 -                 TEST202-T A101    -                 -                 -
+12:00-13:00 -                 -                 -                 -                 -
+13:00-14:00 -                 TEST203-T A101    -                 -                 -
+14:00-15:00 -                 -                 -                 -                 -
+15:00-16:00 -                 -                 -                 -                 -
+16:00-17:00 -                 -                 -                 -                 -
+------------------------------------------------------------------------------------------------------
+TUESDAY    09:00-10:00  TEST201-T  One hour gaps first            Dr. Ayse Demir       A101
+TUESDAY    11:00-12:00  TEST202-T  One hour gaps second           Dr. Ayse Demir       A101
+TUESDAY    13:00-14:00  TEST203-T  One hour gaps third            Dr. Ayse Demir       A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 5
+
+*****************************************************************************************
+
+=== UNSCHEDULED SESSIONS ===
+No unscheduled sessions.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+[WARN] SC-03: Year 1 has a 3-hour gap on MONDAY.
+[WARN] SC-01: TEST301-L is scheduled before TEST301-T.
+[WARN] SC-02: TEST402-T is placed outside Dr. Can Ozturk's preferred hours.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

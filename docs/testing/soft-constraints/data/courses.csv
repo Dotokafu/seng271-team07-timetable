@@ -1,0 +1,10 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,Three hour gap first,1,INST01,1,0,30
+TEST102,Three hour gap second,1,INST01,1,0,30
+TEST201,One hour gaps first,2,INST02,1,0,30
+TEST202,One hour gaps second,2,INST02,1,0,30
+TEST203,One hour gaps third,2,INST02,1,0,30
+TEST301,Lab before theory,3,INST03,2,2,30
+TEST302,Lab before theory allowed,3,INST03,2,2,30
+TEST401,Preferred hours available,4,INST04,2,0,30
+TEST402,Preferred hours too short,4,INST05,2,0,30

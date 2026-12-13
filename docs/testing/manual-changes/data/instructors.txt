@@ -1,0 +1,3 @@
+instructorId;name;unavailableSlots;preferredSlots
+INST01;Dr. Ahmet Yilmaz;None;None
+INST02;Dr. Ayse Demir;None;None

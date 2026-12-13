@@ -1,0 +1,4 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,First class,1,INST01,2,0,50
+TEST102,Moved class,1,INST02,2,0,45
+TEST201,Removed lab,2,INST01,2,2,40

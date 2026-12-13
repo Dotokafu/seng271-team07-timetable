@@ -6,6 +6,8 @@ Each folder has its own `data/` folder with the four input files and an `output.
 | --- | --- | --- |
 | invalid-input | Invalid records in all four input files | 9 warnings, invalid records skipped |
 | rule-conflicts | Scheduling rules | 9 sessions: 3 scheduled, 6 unscheduled |
+| soft-constraints | Soft constraints (SC-01 to SC-03) | 11 sessions: 11 scheduled, 3 warnings |
+| manual-changes | Moving and removing assignments (option 6) | 1 session moved, 1 session removed |
 
 ## How to run
 
@@ -15,7 +17,7 @@ From the repository root:
     cd docs/testing/rule-conflicts
     java -cp ../../../out Main
 
-Select option 1, then option 2. Use the folder name `invalid-input` for the other test; option 1 is enough there.
+Select option 1, then option 2. Use the other folder names for the other tests. Option 1 is enough for `invalid-input`; the entered answers for `manual-changes` are in its output file.
 
 ## Rule conflicts
 
@@ -28,6 +30,29 @@ Select option 1, then option 2. Use the folder name `invalid-input` for the othe
 | HC-05 Room capacity | TEST202-T | 120 students, largest room has 100 seats | NO ROOM |
 | HC-06 Room type | TEST302-L | Laboratory session, no laboratory in the room list | NO ROOM |
 | All candidates exhausted | TEST402-T | 2 hours, instructor is only available on Monday 09-10 | Unscheduled with HC-07 |
+
+## Soft constraints
+
+| Case | Session | Input | Expected result |
+| --- | --- | --- | --- |
+| SC-01 Lab before theory | TEST301-L | Fixed on Monday 09-11, its theory can only be placed later | SC-01 warning |
+| SC-01 Lab before theory allowed | TEST302-L | Fixed on Monday 11-13, LAB_BEFORE_THEORY request for the course | No warning |
+| SC-02 Preferred hours available | TEST401-T | 2 hours, instructor prefers Tuesday 13-15 | Placed on Tuesday 13-15, no warning |
+| SC-02 Preferred hours too short | TEST402-T | 2 hours, instructor only prefers Monday 09-10 | Placed at the first valid place with an SC-02 warning |
+| SC-03 Long gap | TEST101-T, TEST102-T | Same year, Monday 09-10 and 13-14 | SC-03 warning for a 3-hour gap |
+| SC-03 Short gaps | TEST201-T, TEST202-T, TEST203-T | Same year, Tuesday 09-10, 11-12 and 13-14 | No warning, each gap is 1 hour |
+
+## Manual changes
+
+| Case | Session | Input | Expected result |
+| --- | --- | --- | --- |
+| Conflicting move | TEST102-T | Monday 09:00, A101, used by TEST101-T of the same year | Rejected with HC-02 and HC-03 |
+| Room too small | TEST102-T | Monday 11:00, A102, 45 students and 30 seats | Rejected with HC-05 |
+| Valid move | TEST102-T | Monday 11:00, A101 | Moved without a warning |
+| Move with a warning, declined | TEST102-T | Monday 14:00, A101, answer n | SC-03 warning, assignment kept |
+| Move with a warning, accepted | TEST102-T | Monday 14:00, A101, answer y | SC-03 warning, moved |
+| Remove | TEST201-L | Option 2, answer y | Listed as REMOVED under option 5 |
+| Change a removed session | TEST201-L | Selected again after the removal | Message that it is not scheduled |
 
 ## Invalid input
 

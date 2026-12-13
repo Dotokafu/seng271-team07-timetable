@@ -1,0 +1,4 @@
+roomId,type,capacity,unavailableSlots
+A101,Classroom,60,None
+A102,Classroom,30,None
+B201,Laboratory,60,None
