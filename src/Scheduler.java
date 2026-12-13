@@ -125,7 +125,7 @@ public class Scheduler {
         return candidates;
     }
 
-    // Tries starts hour-first and rooms until all hard rules hold.
+    // Tries starts hour-first and rooms until all hard and soft rules hold, falling back to the first hard-valid option.
     private SchedulingResult scheduleSession(Session session) {
         List<Room> rooms = findCandidateRooms(session);
         if (rooms.isEmpty()) {
@@ -134,20 +134,39 @@ public class Scheduler {
 
         List<Violation> violations = new ArrayList<>();
         int rejected = 0;
+        TimeSlot fallbackStart = null;
+        Room fallbackRoom = null;
+        List<Violation> fallbackWarnings = null;
+
         for (int hour = 9; hour + session.getHours() <= 17; hour++) {
             for (Day day : Day.values()) {
                 TimeSlot start = new TimeSlot(day, hour);
                 for (Room room : rooms) {
                     List<Violation> found = checker.checkHard(session, start, room);
                     if (found.isEmpty()) {
-                        timetable.assign(session, start, room);
-                        return new SchedulingResult(session, false, timetable.findAssignment(session), null,
-                                rejected, requestNote(session));
+                        List<Violation> softWarnings = checker.checkSoft(session, start);
+                        if (softWarnings.isEmpty()) {
+                            timetable.assign(session, start, room);
+                            return new SchedulingResult(session, false, timetable.findAssignment(session), null,
+                                    rejected, requestNote(session));
+                        }
+                        if (fallbackStart == null) {
+                            fallbackStart = start;
+                            fallbackRoom = room;
+                            fallbackWarnings = softWarnings;
+                        }
+                    } else {
+                        violations.addAll(found);
+                        rejected++;
                     }
-                    violations.addAll(found);
-                    rejected++;
                 }
             }
+        }
+
+        if (fallbackStart != null) {
+            timetable.assign(session, fallbackStart, fallbackRoom);
+            return new SchedulingResult(session, false, timetable.findAssignment(session), null,
+                    rejected, requestNote(session), fallbackWarnings);
         }
 
         if (violations.isEmpty()) {

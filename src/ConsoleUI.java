@@ -185,10 +185,16 @@ public class ConsoleUI {
         waitForEnter();
     }
 
-    // Displays all scheduled sessions;
-    // to be implemented in a later version.
+    // Displays all scheduled sessions.
     private void viewAllAssignments() {
-        System.out.println("View all scheduled sessions: not implemented yet.");
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
+        System.out.println();
+        System.out.println(output.formatAllAssignments());
+        waitForEnter();
     }
 
     // Displays unscheduled sessions and soft-constraint warnings (Screen 5).

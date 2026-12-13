@@ -1,5 +1,7 @@
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 // Checks the hard and soft scheduling rules against the current timetable.
 public class ConstraintChecker {
@@ -84,10 +86,47 @@ public class ConstraintChecker {
         return violations;
     }
     
-    // Returns the soft-rule warnings of placing the session at this slot;
-    // returns an empty list for now, to be implemented in a later version.
+    // Returns the soft-rule warnings (SC-01 to SC-03) of placing the session at this slot.
     public List<Violation> checkSoft(Session session, TimeSlot start) {
-        return new ArrayList<>();
+        List<Violation> warnings = new ArrayList<>();
+        Course course = session.getCourse();
+
+        if (session.getType() == SessionType.LAB && !course.isLabBeforeTheoryAllowed()) {
+            for (Session other : course.getSessions()) {
+                if (other.getType() == SessionType.THEORY) {
+                    Assignment theory = timetable.findAssignment(other);
+                    if (theory != null) {
+                        int labDay = start.getDay().ordinal();
+                        int theoryDay = theory.getStart().getDay().ordinal();
+                        int theoryEndHour = theory.getStart().getHour() + other.getHours();
+                        if (labDay < theoryDay || (labDay == theoryDay && start.getHour() < theoryEndHour)) {
+                            warnings.add(new Violation(Rule.LAB_BEFORE_THEORY,
+                                    session.getLabel() + " is scheduled before " + other.getLabel() + "."));
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        Instructor instructor = course.getInstructor();
+        if (!instructor.getPreferredSlots().isEmpty()) {
+            for (int h = 0; h < session.getHours(); h++) {
+                if (!instructor.isPreferred(start.plusHours(h))) {
+                    warnings.add(new Violation(Rule.NOT_PREFERRED,
+                            session.getLabel() + " is placed outside " + instructor.getName() + "'s preferred hours."));
+                    break;
+                }
+            }
+        }
+
+        int gaps = countGaps(course.getYearGroup(), start.getDay(), start, session.getHours());
+        if (gaps >= 2) {
+            warnings.add(new Violation(Rule.YEAR_GROUP_GAP,
+                    "Year " + course.getYearGroup() + " has a " + gaps + "-hour gap on " + start.getDay() + "."));
+        }
+
+        return warnings;
     }
     
     // Returns the hard-rule violations of moving a placed session to a new slot and room.
@@ -103,10 +142,16 @@ public class ConstraintChecker {
         return violations;
     }
    
-    // Returns the soft-rule warnings of the whole timetable, shown after generation;
-    // returns an empty list for now, to be implemented in a later version.
+    // Returns the deduplicated soft-rule warnings of the whole timetable, shown after generation.
     public List<Violation> checkAllSoft() {
-        return new ArrayList<>();
+        Map<String, Violation> unique = new LinkedHashMap<>();
+        for (Assignment a : timetable.getAssignments()) {
+            for (Violation warning : checkSoft(a.getSession(), a.getStart())) {
+                String key = warning.getRule().getCode() + ":" + warning.getMessage();
+                unique.putIfAbsent(key, warning);
+            }
+        }
+        return new ArrayList<>(unique.values());
     }
     
     // Returns an HC-04 violation if the session falls outside Mon-Fri 09:00-17:00.
@@ -131,10 +176,36 @@ public class ConstraintChecker {
         return violations;
     }
 
-    // Returns the number of empty hours between the classes of a year group on that day;
-    // returns 0 for now, to be implemented in a later version.
+    // Returns the number of empty hours between the classes of a year group on that day.
     private int countGaps(int yearGroup, Day day) {
-        return 0;
+        return countGaps(yearGroup, day, null, 0);
+    }
+
+    // Counts empty hours between the first and last occupied slot of a year group on that day,
+    // treating the optional candidate block (extraStart, extraHours) as occupied as well.
+    private int countGaps(int yearGroup, Day day, TimeSlot extraStart, int extraHours) {
+        int first = -1;
+        int last = -1;
+        int occupied = 0;
+
+        for (int hour = 9; hour < 17; hour++) {
+            boolean isExtra = extraStart != null
+                    && extraStart.getDay() == day
+                    && hour >= extraStart.getHour()
+                    && hour < extraStart.getHour() + extraHours;
+            if (isExtra || timetable.isYearGroupBusy(yearGroup, new TimeSlot(day, hour))) {
+                if (first == -1) {
+                    first = hour;
+                }
+                last = hour;
+                occupied++;
+            }
+        }
+
+        if (occupied == 0) {
+            return 0;
+        }
+        return (last - first + 1) - occupied;
     }
 
 }
