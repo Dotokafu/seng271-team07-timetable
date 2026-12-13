@@ -60,7 +60,8 @@ public class RequestReader extends InputReader {
             switch (requestType) {
                 case "FIXED_TIME" -> added = handleFixedTime(department, targetCode, mandatory, value, lineNo);
                 case "FIXED_ROOM" -> added = handleFixedRoom(department, targetCode, mandatory, value, lineNo);
-                case "INSTRUCTOR_UNAVAILABLE" -> added = handleInstructorUnavailable(department, targetCode, value, lineNo);
+                case "INSTRUCTOR_UNAVAILABLE" ->
+                    added = handleInstructorUnavailable(department, targetCode, value, lineNo);
                 case "LAB_BEFORE_THEORY" -> added = handleLabBeforeTheory(department, targetCode, value, lineNo);
                 default -> {
                     addWarning(lineNo, "unknown request type \"" + requestType + "\"");
@@ -111,7 +112,8 @@ public class RequestReader extends InputReader {
 
     // Adds a FIXED_TIME request; the time range must be one range as long as the session
     // and a session can have only one FIXED_TIME request.
-    private boolean handleFixedTime(Department department, String targetCode, boolean mandatory, String value, int lineNo) {
+    private boolean handleFixedTime(Department department, String targetCode, boolean mandatory, String value,
+            int lineNo) {
         CourseAndSessionType target = parseTargetSession(department, targetCode, lineNo);
         if (target == null) {
             return false;
@@ -145,7 +147,8 @@ public class RequestReader extends InputReader {
     }
 
     // Adds a FIXED_ROOM request; the room must exist and have the type the session needs.
-    private boolean handleFixedRoom(Department department, String targetCode, boolean mandatory, String value, int lineNo) {
+    private boolean handleFixedRoom(Department department, String targetCode, boolean mandatory, String value,
+            int lineNo) {
         CourseAndSessionType target = parseTargetSession(department, targetCode, lineNo);
         if (target == null) {
             return false;

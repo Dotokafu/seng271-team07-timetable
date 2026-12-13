@@ -8,7 +8,7 @@ public enum SessionType {
     SessionType(RoomType roomType) {
         this.roomType = roomType;
     }
-    
+
     public RoomType getRoomType() {
         return roomType;
     }

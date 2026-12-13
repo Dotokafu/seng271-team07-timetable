@@ -85,7 +85,7 @@ public class ConstraintChecker {
 
         return violations;
     }
-    
+
     // Returns the soft-rule warnings (SC-01 to SC-03) of placing the session at this slot.
     // The current assignment of the session is ignored, so a move can be checked as well.
     public List<Violation> checkSoft(Session session, TimeSlot start) {
@@ -116,7 +116,7 @@ public class ConstraintChecker {
 
         return warnings;
     }
-    
+
     // Returns the hard-rule violations of moving a placed session to a new slot and room.
     // The current assignment is taken out during the check, so the session does not
     // conflict with itself.
@@ -129,7 +129,7 @@ public class ConstraintChecker {
         assignments.add(index, current);
         return violations;
     }
-   
+
     // Returns the deduplicated soft-rule warnings of the whole timetable, shown after generation.
     public List<Violation> checkAllSoft() {
         Map<String, Violation> unique = new LinkedHashMap<>();
@@ -141,7 +141,7 @@ public class ConstraintChecker {
         }
         return new ArrayList<>(unique.values());
     }
-    
+
     // Returns an HC-04 violation if the session falls outside Mon-Fri 09:00-17:00.
     private Violation checkWorkingHours(Session session, TimeSlot start) {
         if (start.getHour() < 9 || start.getHour() + session.getHours() > 17) {

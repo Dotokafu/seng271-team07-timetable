@@ -11,6 +11,7 @@ public class ConsoleUI {
     private final Scheduler scheduler;
     private final ConstraintChecker checker;
     private final OutputWriter output;
+    private boolean manualChanges;
 
     public ConsoleUI() {
         this.scanner = new Scanner(System.in);
@@ -83,8 +84,12 @@ public class ConsoleUI {
             return;
         }
 
+        if (!confirmLosingChanges()) {
+            return;
+        }
         department.clear();
         timetable.clear();
+        manualChanges = false;
 
         RoomReader roomReader = new RoomReader(roomsFile);
         InstructorReader instructorReader = new InstructorReader(instructorsFile);
@@ -157,11 +162,25 @@ public class ConsoleUI {
             return;
         }
 
+        if (!confirmLosingChanges()) {
+            return;
+        }
         List<SchedulingResult> results = scheduler.generate();
+        manualChanges = false;
         System.out.println();
         System.out.print(output.formatGenerationReport(results));
         System.out.println();
         waitForEnter();
+    }
+
+    // Returns true if there are no manual changes or the user accepts losing them.
+    private boolean confirmLosingChanges() {
+        if (!manualChanges || readYesNo("Manual changes will be lost. Continue? (y/n): ")) {
+            return true;
+        }
+        System.out.println("Cancelled. The current timetable is kept.\n");
+        waitForEnter();
+        return false;
     }
 
     // Returns true if a timetable has been generated.
@@ -284,6 +303,7 @@ public class ConsoleUI {
             return false;
         }
         timetable.move(session, start, room);
+        manualChanges = true;
         System.out.println("Assignment updated: " + output.formatAssignment(timetable.findAssignment(session)));
         return true;
     }
@@ -292,6 +312,7 @@ public class ConsoleUI {
     private void removeSession(Session session) {
         if (readYesNo("Remove " + session.getLabel() + " from the timetable? (y/n): ")) {
             timetable.remove(session);
+            manualChanges = true;
             System.out.println(session.getLabel() + " was removed. It is now listed under option 5.");
         } else {
             System.out.println("Cancelled. No change was made.");

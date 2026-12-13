@@ -125,7 +125,8 @@ public class Scheduler {
         return candidates;
     }
 
-    // Tries starts hour-first and rooms until all hard and soft rules hold, falling back to the first hard-valid option.
+    // Tries starts hour-first and rooms until all hard and soft rules hold; if there is none, uses the
+    // first place that only breaks soft rules.
     private SchedulingResult scheduleSession(Session session) {
         List<Room> rooms = findCandidateRooms(session);
         if (rooms.isEmpty()) {

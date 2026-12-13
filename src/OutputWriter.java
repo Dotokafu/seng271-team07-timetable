@@ -120,7 +120,8 @@ public class OutputWriter {
         StringBuilder sb = new StringBuilder();
         sb.append("=== WEEKLY TIMETABLE - YEAR ").append(yearGroup).append(" ===\n");
         List<Assignment> list = timetable.getAssignmentsForYear(yearGroup);
-        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay()).thenComparing(a -> a.getStart().getHour()));
+        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay())
+                .thenComparing(a -> a.getStart().getHour()));
         if (list.isEmpty()) {
             sb.append("No sessions scheduled for this year group.\n");
             sb.append(formatNotScheduled(yearGroup));
@@ -241,7 +242,8 @@ public class OutputWriter {
             sb.append("No warnings.\n");
         } else {
             for (Violation warning : warnings) {
-                sb.append("[WARN] ").append(warning.getRule().getCode()).append(": ").append(warning.getMessage()).append("\n");
+                sb.append("[WARN] ").append(warning.getRule().getCode())
+                        .append(": ").append(warning.getMessage()).append("\n");
             }
         }
         return sb.toString();
