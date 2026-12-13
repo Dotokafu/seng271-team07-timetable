@@ -108,7 +108,8 @@ public class OutputWriter {
     }
 
     // Formats the weekly timetable of the given year group: a day/hour grid, then the
-    // course code and title, instructor and room of every session.
+    // course code and title, instructor and room of every session, then the sessions
+    // of that year that are not scheduled.
     public String formatYearTimetable(int yearGroup) {
         StringBuilder sb = new StringBuilder();
         sb.append("=== WEEKLY TIMETABLE - YEAR ").append(yearGroup).append(" ===\n");
@@ -116,6 +117,7 @@ public class OutputWriter {
         list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay()).thenComparing(a -> a.getStart().getHour()));
         if (list.isEmpty()) {
             sb.append("No sessions scheduled for this year group.\n");
+            sb.append(formatNotScheduled(yearGroup));
             return sb.toString();
         }
 
@@ -149,7 +151,24 @@ public class OutputWriter {
                     session.getLabel(), course.getTitle(), course.getInstructor().getName(),
                     assignment.getRoom().getId()));
         }
+        sb.append(formatNotScheduled(yearGroup));
         return sb.toString();
+    }
+
+    // Formats the unscheduled sessions of the given year group in one line, or returns
+    // an empty text if there are none.
+    private String formatNotScheduled(int yearGroup) {
+        StringBuilder sb = new StringBuilder();
+        for (UnscheduledSession item : timetable.getUnscheduled()) {
+            Session session = item.getSession();
+            if (session.getCourse().getYearGroup() == yearGroup) {
+                sb.append(session.getLabel()).append(" (").append(session.getHours()).append(" h), ");
+            }
+        }
+        if (sb.isEmpty()) {
+            return "";
+        }
+        return "\nNot scheduled for Year " + yearGroup + ": " + sb + "see option 5\n";
     }
 
     // Formats the list of all scheduled sessions;
