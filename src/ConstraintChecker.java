@@ -120,7 +120,7 @@ public class ConstraintChecker {
             }
         }
 
-        int gaps = countGaps(course.getYearGroup(), start.getDay(), start, session.getHours());
+        int gaps = countGaps(course.getYearGroup(), start, session.getHours());
         if (gaps >= 2) {
             warnings.add(new Violation(Rule.YEAR_GROUP_GAP,
                     "Year " + course.getYearGroup() + " has a " + gaps + "-hour gap on " + start.getDay() + "."));
@@ -176,36 +176,21 @@ public class ConstraintChecker {
         return violations;
     }
 
-    // Returns the number of empty hours between the classes of a year group on that day.
-    private int countGaps(int yearGroup, Day day) {
-        return countGaps(yearGroup, day, null, 0);
-    }
-
-    // Counts empty hours between the first and last occupied slot of a year group on that day,
-    // treating the optional candidate block (extraStart, extraHours) as occupied as well.
-    private int countGaps(int yearGroup, Day day, TimeSlot extraStart, int extraHours) {
-        int first = -1;
-        int last = -1;
-        int occupied = 0;
-
+    // Returns the longest run of empty hours between the classes of a year group on the day of
+    // the given block, counting the block itself as occupied.
+    private int countGaps(int yearGroup, TimeSlot blockStart, int blockHours) {
+        int longest = 0;
+        int lastOccupied = -1;
         for (int hour = 9; hour < 17; hour++) {
-            boolean isExtra = extraStart != null
-                    && extraStart.getDay() == day
-                    && hour >= extraStart.getHour()
-                    && hour < extraStart.getHour() + extraHours;
-            if (isExtra || timetable.isYearGroupBusy(yearGroup, new TimeSlot(day, hour))) {
-                if (first == -1) {
-                    first = hour;
+            boolean inBlock = hour >= blockStart.getHour() && hour < blockStart.getHour() + blockHours;
+            if (inBlock || timetable.isYearGroupBusy(yearGroup, new TimeSlot(blockStart.getDay(), hour))) {
+                if (lastOccupied != -1) {
+                    longest = Math.max(longest, hour - lastOccupied - 1);
                 }
-                last = hour;
-                occupied++;
+                lastOccupied = hour;
             }
         }
-
-        if (occupied == 0) {
-            return 0;
-        }
-        return (last - first + 1) - occupied;
+        return longest;
     }
 
 }

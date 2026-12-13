@@ -88,7 +88,7 @@ public class Scheduler {
                 if (found.isEmpty()) {
                     timetable.assign(session, start, room);
                     placed = new SchedulingResult(session, true, timetable.findAssignment(session), null,
-                            rejected, "fixed by request");
+                            rejected, "fixed by request", checker.checkSoft(session, start));
                     break;
                 }
                 violations.addAll(found);
