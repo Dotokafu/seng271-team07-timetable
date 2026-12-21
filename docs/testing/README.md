@@ -8,6 +8,8 @@ Each folder has its own `data/` folder with the four input files and an `output.
 | rule-conflicts | Scheduling rules | 9 sessions: 3 scheduled, 6 unscheduled |
 | soft-constraints | Soft constraints (SC-01 to SC-03) | 11 sessions: 11 scheduled, 3 warnings |
 | manual-changes | Moving and removing assignments (option 6) | 1 session moved, 1 session removed |
+| time-and-room-rules | Working hours, fixed times and room availability (HC-04, HC-08, HC-09) | 4 sessions: 2 scheduled, 2 unscheduled, 2 moved |
+| output-files | Saving the timetable and reports to files (option 8) | 6 files saved in `output-files/output/` |
 
 ## How to run
 
@@ -17,7 +19,7 @@ From the repository root:
     cd docs/testing/rule-conflicts
     java -cp ../../../out Main
 
-Select option 1, then option 2. Use the other folder names for the other tests. Option 1 is enough for `invalid-input`; the entered answers for `manual-changes` are in its output file.
+Select option 1, then option 2. Use the other folder names for the other tests. Option 1 is enough for `invalid-input`; the entered answers for `manual-changes`, `time-and-room-rules` and `output-files` are in their output files.
 
 ## Rule conflicts
 
@@ -53,6 +55,29 @@ Select option 1, then option 2. Use the other folder names for the other tests. 
 | Move with a warning, accepted | TEST102-T | Monday 14:00, A101, answer y | SC-03 warning, moved |
 | Remove | TEST201-L | Option 2, answer y | Listed as REMOVED under option 5 |
 | Change a removed session | TEST201-L | Selected again after the removal | Message that it is not scheduled |
+
+## Time and room rules
+
+| Case | Session | Input | Expected result |
+| --- | --- | --- | --- |
+| HC-08 Fixed time | TEST101-T | Fixed on Wednesday 13-16 | Placed on Wednesday 13-16 |
+| HC-08 Move to another time | TEST101-T | Thursday 09:00, A101 | Rejected with HC-08 |
+| HC-08 Move to another room | TEST101-T | Wednesday 13:00, A101, same time | Moved |
+| HC-09 Another slot is found | TEST201-L | B201 is closed on Monday and on Tuesday 09-11 | Placed on Wednesday 09-11 |
+| HC-09 Fixed time in a closed room | TEST301-L | Fixed on Monday 09-11, B201 is the only laboratory | Unscheduled with HC-09 |
+| HC-09 Move to a closed room | TEST201-L | Monday 09:00, B201 | Rejected with HC-09 |
+| HC-04 Session longer than a day | TEST401-T | 9 hours | Unscheduled with HC-04 |
+| HC-04 Move past 17:00 | TEST201-L | Friday 16:00, 2 hours | Rejected with HC-04 |
+| HC-04 Move ending at 17:00 | TEST201-L | Friday 15:00, 2 hours | Moved |
+
+## Output files
+
+| Case | Input | Expected result |
+| --- | --- | --- |
+| No timetable yet | Option 8 before option 2 | Message, no file is saved |
+| First save | Option 8 after option 2 | Four year timetables, `scheduled_sessions.csv` and `unscheduled_report.txt` are saved |
+| Save after a change | TEST101-T is removed with option 6, then option 8 | Files are replaced, TEST101-T is listed as REMOVED in the report |
+| Comma in a CSV value | Instructor name "Demir, Ayse" | Name is written in quotes in the CSV file |
 
 ## Invalid input
 

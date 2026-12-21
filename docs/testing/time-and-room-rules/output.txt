@@ -1,0 +1,236 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 3 rooms loaded
+Reading data/instructors.txt .... 4 instructors loaded
+Reading data/courses.csv ........ 4 courses loaded
+Reading data/constraints.txt .... 2 requests loaded (2 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+[OK]   TEST101-T - [Wed 13:00-16:00] - A102  (fixed by request)
+[FAIL] TEST301-L - CONSTRAINT - Fixed time conflict: Room is unavailable at this time (HC-09)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST201-L - [Wed 09:00-11:00] - B201  (after 2 rejected attempts)
+[FAIL] TEST401-T - CONSTRAINT - Session exceeds working hours (09:00-17:00) (HC-04)
+
+--------------------------------------------------
+SUMMARY: Total sessions: 4 | Scheduled: 2 | Unscheduled: 2 | Warnings: 0
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 5
+
+*****************************************************************************************
+
+=== UNSCHEDULED SESSIONS ===
+#   Session      Year  Hours  Students  Problem type  Reason
+1   TEST301-L    3     2      30        CONSTRAINT    Fixed time conflict: Room is unavailable at this time (HC-09)
+2   TEST401-T    4     9      30        CONSTRAINT    Session exceeds working hours (09:00-17:00) (HC-04)
+
+TEST301-L: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST401-T: blocked by a constraint. Please contact the coordinator to resolve it.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+No warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST101-T
+Current assignment: TEST101-T - [Wed 13:00-16:00] - A102
+
+1. Move   2. Remove   0. Cancel
+Select an option: 1
+
+New day (Mon-Fri): Thu
+New start time (09:00-16:00): 9
+New room: A101
+
+Checking hard constraints...
+   [X] Fixed-time request could not be met (HC-08)
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Wed
+New start time (09:00-16:00): 13
+New room: A101
+
+Checking hard constraints...
+   [OK] All hard constraints satisfied.
+Assignment updated: TEST101-T - [Wed 13:00-16:00] - A101
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST201-L
+Current assignment: TEST201-L - [Wed 09:00-11:00] - B201
+
+1. Move   2. Remove   0. Cancel
+Select an option: 1
+
+New day (Mon-Fri): Mon
+New start time (09:00-16:00): 9
+New room: B201
+
+Checking hard constraints...
+   [X] Room is unavailable at this time (HC-09)
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Fri
+New start time (09:00-16:00): 16
+New room: B201
+
+Checking hard constraints...
+   [X] Session exceeds working hours (09:00-17:00) (HC-04)
+Modification REJECTED. The current assignment is kept.
+Try another option? (y/n): y
+
+New day (Mon-Fri): Fri
+New start time (09:00-16:00): 15
+New room: B201
+
+Checking hard constraints...
+   [OK] All hard constraints satisfied.
+Assignment updated: TEST201-L - [Fri 15:00-17:00] - B201
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 4
+
+*****************************************************************************************
+
+=== ALL SCHEDULED SESSIONS ===
+#   Day        Time          Session    Year  Instructor           Room
+1   WEDNESDAY  13:00-16:00   TEST101-T  1     Dr. Ahmet Yilmaz     A101
+2   FRIDAY     15:00-17:00   TEST201-L  2     Dr. Ayse Demir       B201
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

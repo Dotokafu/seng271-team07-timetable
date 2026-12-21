@@ -1,0 +1,4 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,Lab without a room,1,INST01,2,2,50
+TEST201,Instructor with a comma,2,INST02,2,0,40
+TEST301,Fixed time conflict,3,INST03,2,0,30

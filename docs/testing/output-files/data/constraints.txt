@@ -1,0 +1,2 @@
+targetCode;requestType;priority;value
+TEST301-T;FIXED_TIME;MANDATORY;FRIDAY:09-11

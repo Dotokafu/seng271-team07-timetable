@@ -1,0 +1,11 @@
+=== UNSCHEDULED SESSIONS ===
+#   Session      Year  Hours  Students  Problem type  Reason
+1   TEST301-T    3     2      30        CONSTRAINT    Fixed time conflict: Instructor is unavailable at this time (HC-07)
+2   TEST101-L    1     2      50        NO ROOM       no laboratory with capacity >= 50 (HC-05)
+3   TEST101-T    1     2      50        REMOVED       Removed by the coordinator
+
+TEST301-T: blocked by a constraint. Please contact the coordinator to resolve it.
+TEST101-L: no suitable room. Use option 7 to generate a classroom request email.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+[WARN] SC-02: TEST201-T is placed outside Demir, Ayse's preferred hours.

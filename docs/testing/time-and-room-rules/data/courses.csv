@@ -1,0 +1,5 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,Fixed time,1,INST01,3,0,30
+TEST201,Unavailable lab hours,2,INST02,0,2,30
+TEST301,Fixed time in closed lab,3,INST03,0,2,30
+TEST401,Longer than a day,4,INST04,9,0,30

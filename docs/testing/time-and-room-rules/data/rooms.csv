@@ -1,0 +1,4 @@
+roomId,type,capacity,unavailableSlots
+A101,Classroom,60,None
+A102,Classroom,40,FRIDAY:09-17
+B201,Laboratory,40,MONDAY:09-17|TUESDAY:09-11

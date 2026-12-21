@@ -1,0 +1,189 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 8
+
+*****************************************************************************************
+
+Generate the timetable first (option 2).
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 2 rooms loaded
+Reading data/instructors.txt .... 3 instructors loaded
+Reading data/courses.csv ........ 3 courses loaded
+Reading data/constraints.txt .... 1 requests loaded (1 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+[FAIL] TEST301-T - CONSTRAINT - Fixed time conflict: Instructor is unavailable at this time (HC-07)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST101-T - [Mon 09:00-11:00] - A101
+[OK]   TEST201-T - [Tue 09:00-11:00] - A101  (after 2 rejected attempts)
+[WARN] SC-02: TEST201-T is placed outside Demir, Ayse's preferred hours.
+[FAIL] TEST101-L - NO ROOM - no laboratory with capacity >= 50 (HC-05)
+
+--------------------------------------------------
+SUMMARY: Total sessions: 4 | Scheduled: 2 | Unscheduled: 2 | Warnings: 1
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 8
+
+*****************************************************************************************
+
+=== SAVE TIMETABLE AND REPORTS ===
+Saved to output/timetable_year1.txt
+Saved to output/timetable_year2.txt
+Saved to output/timetable_year3.txt
+Saved to output/timetable_year4.txt
+Saved to output/scheduled_sessions.csv
+Saved to output/unscheduled_report.txt
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 6
+
+*****************************************************************************************
+
+=== MODIFY OR REMOVE AN ASSIGNMENT ===
+Leave an answer blank to cancel.
+
+Session (e.g. SENG203-L): TEST101-T
+Current assignment: TEST101-T - [Mon 09:00-11:00] - A101
+
+1. Move   2. Remove   0. Cancel
+Select an option: 2
+
+Remove TEST101-T from the timetable? (y/n): y
+TEST101-T was removed. It is now listed under option 5.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 8
+
+*****************************************************************************************
+
+=== SAVE TIMETABLE AND REPORTS ===
+Saved to output/timetable_year1.txt
+Saved to output/timetable_year2.txt
+Saved to output/timetable_year3.txt
+Saved to output/timetable_year4.txt
+Saved to output/scheduled_sessions.csv
+Saved to output/unscheduled_report.txt
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.
