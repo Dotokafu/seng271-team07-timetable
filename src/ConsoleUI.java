@@ -325,10 +325,32 @@ public class ConsoleUI {
         System.out.println("Generate classroom request email: not implemented yet.");
     }
 
-    // Saves timetables and reports to the output folder;
-    // to be implemented in a later version.
+    // Saves the year timetables, the list of scheduled sessions and the unscheduled report
+    // to the output folder.
     private void saveTimetable() {
-        System.out.println("Save timetable and reports: not implemented yet.");
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
+        System.out.println("\n=== SAVE TIMETABLE AND REPORTS ===");
+        for (int year = 1; year <= 4; year++) {
+            saveFile(output.formatYearTimetable(year), "timetable_year" + year + ".txt");
+        }
+        saveFile(output.formatAssignmentsCsv(), "scheduled_sessions.csv");
+        saveFile(output.formatUnscheduled(checker.checkAllSoft()), "unscheduled_report.txt");
+        System.out.println();
+        waitForEnter();
+    }
+
+    // Saves one text to the output folder and prints the result.
+    private void saveFile(String text, String fileName) {
+        String path = output.getOutputFolder() + "/" + fileName;
+        if (output.saveToFile(text, fileName)) {
+            System.out.println("Saved to " + path);
+        } else {
+            System.out.println("Error: " + path + " could not be saved.");
+        }
     }
 
     // Reads a line in upper case; returns an empty text if it is blank or the input has ended.

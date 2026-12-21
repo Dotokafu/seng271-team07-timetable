@@ -1,3 +1,6 @@
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -182,14 +185,11 @@ public class OutputWriter {
     public String formatAllAssignments() {
         StringBuilder sb = new StringBuilder();
         sb.append("=== ALL SCHEDULED SESSIONS ===\n");
-        List<Assignment> list = new ArrayList<>(timetable.getAssignments());
+        List<Assignment> list = getSortedAssignments();
         if (list.isEmpty()) {
             sb.append("No scheduled sessions.\n");
             return sb.toString();
         }
-        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay())
-                .thenComparingInt(a -> a.getStart().getHour())
-                .thenComparing(a -> a.getSession().getLabel()));
         sb.append(String.format("%-3s %-10s %-13s %-10s %-5s %-20s %s%n",
                 "#", "Day", "Time", "Session", "Year", "Instructor", "Room"));
         int number = 1;
@@ -204,6 +204,38 @@ public class OutputWriter {
                     assignment.getRoom().getId()));
         }
         return sb.toString();
+    }
+
+    // Returns all scheduled sessions sorted by day, start hour and session label.
+    private List<Assignment> getSortedAssignments() {
+        List<Assignment> list = new ArrayList<>(timetable.getAssignments());
+        list.sort(Comparator.comparing((Assignment a) -> a.getStart().getDay())
+                .thenComparingInt(a -> a.getStart().getHour())
+                .thenComparing(a -> a.getSession().getLabel()));
+        return list;
+    }
+
+    // Formats all scheduled sessions as CSV, one session per line.
+    public String formatAssignmentsCsv() {
+        StringBuilder sb = new StringBuilder("day,start,end,session,title,year,instructor,room\n");
+        for (Assignment assignment : getSortedAssignments()) {
+            Session session = assignment.getSession();
+            Course course = session.getCourse();
+            int startHour = assignment.getStart().getHour();
+            sb.append(String.format("%s,%02d:00,%02d:00,%s,%s,%d,%s,%s\n",
+                    assignment.getStart().getDay(), startHour, startHour + session.getHours(),
+                    session.getLabel(), csvField(course.getTitle()), course.getYearGroup(),
+                    csvField(course.getInstructor().getName()), assignment.getRoom().getId()));
+        }
+        return sb.toString();
+    }
+
+    // Puts a CSV value in quotes if it contains a comma or a quote.
+    private String csvField(String value) {
+        if (value.contains(",") || value.contains("\"")) {
+            return "\"" + value.replace("\"", "\"\"") + "\"";
+        }
+        return value;
     }
 
     // Formats the unscheduled sessions and soft-constraint warnings (Screen 5).
@@ -255,9 +287,15 @@ public class OutputWriter {
         return null;
     }
 
-    // Saves the given text to a file inside the output folder;
-    // returns false for now, to be implemented in a later version.
+    // Saves the given text to a file inside the output folder, creating the folder if needed
+    // and replacing an older file; returns false if the file cannot be written.
     public boolean saveToFile(String text, String fileName) {
-        return false;
+        try {
+            Files.createDirectories(Path.of(outputFolder));
+            Files.writeString(Path.of(outputFolder, fileName), text.replace("\r\n", "\n"));
+            return true;
+        } catch (IOException e) {
+            return false;
+        }
     }
 }
