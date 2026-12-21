@@ -49,10 +49,51 @@ public class Scheduler {
         return results;
     }
 
-    // Suggests a slot for an unscheduled session (classroom request email);
-    // returns null for now, to be implemented in a later version.
+    // Suggests a conflict-free time slot for a NO ROOM session (classroom request email),
+    // preferring a slot with no soft-constraint warnings; returns null if none is found.
     public TimeSlot suggestSlot(Session session) {
-        return null;
+        for (FixedTimeRequest request : department.getFixedTimeRequests()) {
+            if (request.isMandatory() && request.appliesTo(session)) {
+                TimeSlot fixedStart = request.getStart();
+                return isSlotFreeForSession(session, fixedStart) ? fixedStart : null;
+            }
+        }
+
+        TimeSlot fallback = null;
+        for (int hour = 9; hour + session.getHours() <= 17; hour++) {
+            for (Day day : Day.values()) {
+                TimeSlot start = new TimeSlot(day, hour);
+                if (!isSlotFreeForSession(session, start)) {
+                    continue;
+                }
+                if (checker.checkSoft(session, start).isEmpty()) {
+                    return start;
+                }
+                if (fallback == null) {
+                    fallback = start;
+                }
+            }
+        }
+        return fallback;
+    }
+
+    // Returns true if the session fits within working hours and neither the instructor
+    // nor the year group is busy or unavailable during any hour of the block.
+    private boolean isSlotFreeForSession(Session session, TimeSlot start) {
+        if (start.getHour() < 9 || start.getHour() + session.getHours() > 17) {
+            return false;
+        }
+        Course course = session.getCourse();
+        Instructor instructor = course.getInstructor();
+        for (int h = 0; h < session.getHours(); h++) {
+            TimeSlot slot = start.plusHours(h);
+            if (timetable.isInstructorBusy(instructor, slot)
+                    || timetable.isYearGroupBusy(course.getYearGroup(), slot)
+                    || !instructor.isAvailable(slot)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     // Places mandatory fixed-time sessions only at their requested start.

@@ -1,4 +1,5 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -319,10 +320,53 @@ public class ConsoleUI {
         }
     }
 
-    // Generates and saves a classroom request email draft for a NO_ROOM session;
-    // to be implemented in a later version.
+    // Generates and saves a classroom request email draft for a selected NO ROOM session (Screen 7).
     private void generateClassroomRequest() {
-        System.out.println("Generate classroom request email: not implemented yet.");
+        if (!isGenerated()) {
+            System.out.println("\nGenerate the timetable first (option 2).");
+            waitForEnter();
+            return;
+        }
+        List<UnscheduledSession> noRoomItems = new ArrayList<>();
+        for (UnscheduledSession item : timetable.getUnscheduled()) {
+            if (item.getProblemType() == ProblemType.NO_ROOM) {
+                noRoomItems.add(item);
+            }
+        }
+        System.out.println("\n=== GENERATE CLASSROOM REQUEST EMAIL ===");
+        if (noRoomItems.isEmpty()) {
+            System.out.println("There are no NO ROOM unscheduled sessions.\n");
+            waitForEnter();
+            return;
+        }
+        for (int i = 0; i < noRoomItems.size(); i++) {
+            UnscheduledSession item = noRoomItems.get(i);
+            Session session = item.getSession();
+            System.out.printf(" %d. %s (%d students, %d h) - %s%n",
+                    i + 1, session.getLabel(), session.getCourse().getStudentCount(),
+                    session.getHours(), item.getReason());
+        }
+        System.out.println(" 0. Cancel");
+        int choice = -1;
+        while (choice == -1) {
+            choice = readInt("Select a session (0 to cancel): ", 0, noRoomItems.size());
+        }
+        if (choice == 0) {
+            System.out.println("Cancelled.\n");
+            waitForEnter();
+            return;
+        }
+        UnscheduledSession selected = noRoomItems.get(choice - 1);
+        Session session = selected.getSession();
+        TimeSlot suggested = scheduler.suggestSlot(session);
+        String email = output.formatEmail(selected, suggested);
+        System.out.println();
+        System.out.print(email);
+        System.out.println();
+        String fileName = "classroom_request_" + session.getLabel() + ".txt";
+        saveFile(email, fileName);
+        System.out.println();
+        waitForEnter();
     }
 
     // Saves the year timetables, the list of scheduled sessions and the unscheduled report
