@@ -1,0 +1,21 @@
+To: Student Affairs Office
+Subject: Classroom Request for TEST301-L (Fixed lab too small)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          TEST301 - Fixed lab too small (TEST301-L)
+Year Group:      Year 3
+Instructor:      Dr. Mehmet Kaya
+Students:        45
+Required Room:   Laboratory (capacity >= 45)
+Duration:        2 hours
+Requested Time:  Thursday, 13:00-15:00
+Reason:          no laboratory with capacity >= 45 (HC-05)
+
+Could you please let us know if a suitable Laboratory is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator

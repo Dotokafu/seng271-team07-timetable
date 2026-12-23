@@ -1,0 +1,5 @@
+code,title,year,instructorId,theoryHours,labHours,students
+TEST101,Lab too small,1,INST01,2,2,50
+TEST201,Class too large,2,INST02,3,0,80
+TEST301,Fixed lab too small,3,INST03,0,2,45
+TEST401,Fixed time conflict,4,INST04,2,0,30

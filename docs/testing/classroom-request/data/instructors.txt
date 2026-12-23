@@ -1,0 +1,5 @@
+instructorId;name;unavailableSlots;preferredSlots
+INST01;Dr. Ahmet Yilmaz;None;None
+INST02;Dr. Ayse Demir;MONDAY:09-17;None
+INST03;Dr. Mehmet Kaya;None;None
+INST04;Dr. Zeynep Celik;FRIDAY:09-17;None

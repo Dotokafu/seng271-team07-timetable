@@ -10,6 +10,7 @@ Each folder has its own `data/` folder with the four input files and an `output.
 | manual-changes | Moving and removing assignments (option 6) | 1 session moved, 1 session removed |
 | time-and-room-rules | Working hours, fixed times and room availability (HC-04, HC-08, HC-09) | 4 sessions: 2 scheduled, 2 unscheduled, 2 moved |
 | output-files | Saving the timetable and reports to files (option 8) | 6 files saved in `output-files/output/` |
+| classroom-request | Classroom request email (option 7) | 5 sessions: 1 scheduled, 4 unscheduled, 2 emails saved |
 
 ## How to run
 
@@ -19,7 +20,7 @@ From the repository root:
     cd docs/testing/rule-conflicts
     java -cp ../../../out Main
 
-Select option 1, then option 2. Use the other folder names for the other tests. Option 1 is enough for `invalid-input`; the entered answers for `manual-changes`, `time-and-room-rules` and `output-files` are in their output files.
+Select option 1, then option 2. Use the other folder names for the other tests. Option 1 is enough for `invalid-input`; the entered answers for `manual-changes`, `time-and-room-rules`, `output-files` and `classroom-request` are in their output files.
 
 ## Rule conflicts
 
@@ -78,6 +79,19 @@ Select option 1, then option 2. Use the other folder names for the other tests. 
 | First save | Option 8 after option 2 | Four year timetables, `scheduled_sessions.csv` and `unscheduled_report.txt` are saved |
 | Save after a change | TEST101-T is removed with option 6, then option 8 | Files are replaced, TEST101-T is listed as REMOVED in the report |
 | Comma in a CSV value | Instructor name "Demir, Ayse" | Name is written in quotes in the CSV file |
+
+## Classroom request
+
+| Case | Session | Input | Expected result |
+| --- | --- | --- | --- |
+| No timetable yet | - | Option 7 before option 2 | Message, no email |
+| List of sessions | TEST101-L, TEST201-T, TEST301-L | Option 7 after option 2 | Only NO ROOM sessions are listed, TEST401-T (CONSTRAINT) is not |
+| Cancel | - | Answer 0 | No email |
+| Suggested time | TEST101-L | Theory of the same course is on Monday 09-11 | Tuesday 09:00-11:00 is suggested |
+| Suggested time, instructor unavailable | TEST201-T | 3 hours, instructor is unavailable on Monday | Tuesday 09:00-12:00 is suggested |
+| Fixed time | TEST301-L | Fixed on Thursday 13-15 | Thursday 13:00-15:00 is suggested |
+| Not saved | TEST101-L | Answer n | No file is saved |
+| Saved | TEST201-T, TEST301-L | Answer y | Email is saved in `classroom-request/output/` |
 
 ## Invalid input
 

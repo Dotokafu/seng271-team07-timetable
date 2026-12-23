@@ -1,0 +1,291 @@
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 7
+
+*****************************************************************************************
+
+Generate the timetable first (option 2).
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 1
+
+*****************************************************************************************
+
+=== LOAD INPUT DATA ===
+
+Reading data/rooms.csv .......... 2 rooms loaded
+Reading data/instructors.txt .... 4 instructors loaded
+Reading data/courses.csv ........ 4 courses loaded
+Reading data/constraints.txt .... 2 requests loaded (2 mandatory, 0 preferred)
+
+Data loaded with 0 warnings.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 2
+
+*****************************************************************************************
+
+=== AUTOMATIC TIMETABLE GENERATION ===
+
+--> Step 1/2: Processing fixed-time requests...
+
+[FAIL] TEST301-L - NO ROOM - no laboratory with capacity >= 45 (HC-05)
+[FAIL] TEST401-T - CONSTRAINT - Fixed time conflict: Instructor is unavailable at this time (HC-07)
+
+--> Step 2/2: Scheduling remaining sessions...
+
+[OK]   TEST101-T - [Mon 09:00-11:00] - A101
+[FAIL] TEST201-T - NO ROOM - no classroom with capacity >= 80 (HC-05)
+[FAIL] TEST101-L - NO ROOM - no laboratory with capacity >= 50 (HC-05)
+
+--------------------------------------------------
+SUMMARY: Total sessions: 5 | Scheduled: 1 | Unscheduled: 4 | Warnings: 0
+--------------------------------------------------
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 7
+
+*****************************************************************************************
+
+=== GENERATE CLASSROOM REQUEST EMAIL ===
+ 1. TEST301-L (45 students, 2 h) - no laboratory with capacity >= 45 (HC-05)
+ 2. TEST201-T (80 students, 3 h) - no classroom with capacity >= 80 (HC-05)
+ 3. TEST101-L (50 students, 2 h) - no laboratory with capacity >= 50 (HC-05)
+ 0. Cancel
+Select a session (0 to cancel): 0
+Cancelled.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 7
+
+*****************************************************************************************
+
+=== GENERATE CLASSROOM REQUEST EMAIL ===
+ 1. TEST301-L (45 students, 2 h) - no laboratory with capacity >= 45 (HC-05)
+ 2. TEST201-T (80 students, 3 h) - no classroom with capacity >= 80 (HC-05)
+ 3. TEST101-L (50 students, 2 h) - no laboratory with capacity >= 50 (HC-05)
+ 0. Cancel
+Select a session (0 to cancel): 3
+
+=== EMAIL DRAFT ===
+
+To: Student Affairs Office
+Subject: Classroom Request for TEST101-L (Lab too small)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          TEST101 - Lab too small (TEST101-L)
+Year Group:      Year 1
+Instructor:      Dr. Ahmet Yilmaz
+Students:        50
+Required Room:   Laboratory (capacity >= 50)
+Duration:        2 hours
+Requested Time:  Tuesday, 09:00-11:00
+Reason:          no laboratory with capacity >= 50 (HC-05)
+
+Could you please let us know if a suitable Laboratory is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator
+
+Save this email to a file? (y/n): n
+The email was not saved.
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 7
+
+*****************************************************************************************
+
+=== GENERATE CLASSROOM REQUEST EMAIL ===
+ 1. TEST301-L (45 students, 2 h) - no laboratory with capacity >= 45 (HC-05)
+ 2. TEST201-T (80 students, 3 h) - no classroom with capacity >= 80 (HC-05)
+ 3. TEST101-L (50 students, 2 h) - no laboratory with capacity >= 50 (HC-05)
+ 0. Cancel
+Select a session (0 to cancel): 2
+
+=== EMAIL DRAFT ===
+
+To: Student Affairs Office
+Subject: Classroom Request for TEST201-T (Class too large)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          TEST201 - Class too large (TEST201-T)
+Year Group:      Year 2
+Instructor:      Dr. Ayse Demir
+Students:        80
+Required Room:   Classroom (capacity >= 80)
+Duration:        3 hours
+Requested Time:  Tuesday, 09:00-12:00
+Reason:          no classroom with capacity >= 80 (HC-05)
+
+Could you please let us know if a suitable Classroom is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator
+
+Save this email to a file? (y/n): y
+Saved to output/classroom_request_TEST201-T.txt
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 7
+
+*****************************************************************************************
+
+=== GENERATE CLASSROOM REQUEST EMAIL ===
+ 1. TEST301-L (45 students, 2 h) - no laboratory with capacity >= 45 (HC-05)
+ 2. TEST201-T (80 students, 3 h) - no classroom with capacity >= 80 (HC-05)
+ 3. TEST101-L (50 students, 2 h) - no laboratory with capacity >= 50 (HC-05)
+ 0. Cancel
+Select a session (0 to cancel): 1
+
+=== EMAIL DRAFT ===
+
+To: Student Affairs Office
+Subject: Classroom Request for TEST301-L (Fixed lab too small)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          TEST301 - Fixed lab too small (TEST301-L)
+Year Group:      Year 3
+Instructor:      Dr. Mehmet Kaya
+Students:        45
+Required Room:   Laboratory (capacity >= 45)
+Duration:        2 hours
+Requested Time:  Thursday, 13:00-15:00
+Reason:          no laboratory with capacity >= 45 (HC-05)
+
+Could you please let us know if a suitable Laboratory is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator
+
+Save this email to a file? (y/n): y
+Saved to output/classroom_request_TEST301-L.txt
+
+Press Enter to return to the main menu...
+
+*****************************************************************************************
+
+==================================================
+ DEPARTMENT COURSE TIMETABLE MANAGEMENT SYSTEM
+==================================================
+ 1. Load input data
+ 2. Generate timetable automatically
+ 3. View weekly timetable by year group
+ 4. View all scheduled sessions
+ 5. View unscheduled sessions and warnings
+ 6. Modify or remove an assignment
+ 7. Generate classroom request email
+ 8. Save timetable and reports to files
+ 0. Exit
+Select an option: 0
+Goodbye.

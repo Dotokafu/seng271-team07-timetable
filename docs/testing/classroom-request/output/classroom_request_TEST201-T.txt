@@ -1,0 +1,21 @@
+To: Student Affairs Office
+Subject: Classroom Request for TEST201-T (Class too large)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          TEST201 - Class too large (TEST201-T)
+Year Group:      Year 2
+Instructor:      Dr. Ayse Demir
+Students:        80
+Required Room:   Classroom (capacity >= 80)
+Duration:        3 hours
+Requested Time:  Tuesday, 09:00-12:00
+Reason:          no classroom with capacity >= 80 (HC-05)
+
+Could you please let us know if a suitable Classroom is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator
