@@ -19,16 +19,16 @@
                 <mxCell id="n5" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Next fixed-time request?" vertex="1">
                     <mxGeometry height="80" width="170" x="245" y="300" as="geometry"/>
                 </mxCell>
-                <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Check hard constraints at the fixed slot" vertex="1">
-                    <mxGeometry height="44" width="180" x="470" y="318" as="geometry"/>
+                <mxCell id="n6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Find suitable rooms; check hard constraints at the fixed slot in each room" vertex="1">
+                    <mxGeometry height="56" width="180" x="470" y="312" as="geometry"/>
                 </mxCell>
-                <mxCell id="n7" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Hard constraint violated?" vertex="1">
+                <mxCell id="n7" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Valid room found?" vertex="1">
                     <mxGeometry height="80" width="170" x="475" y="390" as="geometry"/>
                 </mxCell>
-                <mxCell id="n8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Record as unscheduled (CONSTRAINT)" vertex="1">
-                    <mxGeometry height="44" width="145" x="685" y="408" as="geometry"/>
+                <mxCell id="n8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Record as unscheduled (NO ROOM if no suitable room, otherwise CONSTRAINT)" vertex="1">
+                    <mxGeometry height="60" width="145" x="685" y="400" as="geometry"/>
                 </mxCell>
-                <mxCell id="n9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Record assignment" vertex="1">
+                <mxCell id="n9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Record assignment and soft warnings" vertex="1">
                     <mxGeometry height="44" width="180" x="470" y="498" as="geometry"/>
                 </mxCell>
                 <mxCell id="n10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Sort remaining sessions: most students first, theory before lab" vertex="1">
@@ -76,7 +76,7 @@
                 <mxCell id="n25" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Fallback found?" vertex="1">
                     <mxGeometry height="80" width="170" x="475" y="852" as="geometry"/>
                 </mxCell>
-                <mxCell id="n26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Assign fallback and record soft warning" vertex="1">
+                <mxCell id="n26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Assign fallback and record soft warnings" vertex="1">
                     <mxGeometry height="44" width="180" x="470" y="960" as="geometry"/>
                 </mxCell>
                 <mxCell id="n27" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#000000;" value="Only room rules violated?" vertex="1">
@@ -114,7 +114,7 @@
                 <mxCell id="e7" edge="1" parent="1" source="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeWidth=1.5;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="n8">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e7l" connectable="0" parent="e7" style="edgeLabel;html=1;resizable=0;fontSize=10;fontStyle=1;align=left;verticalAlign=bottom;labelBackgroundColor=none;fontFamily=Helvetica;fontColor=#000000;" value="Yes" vertex="1">
+                <mxCell id="e7l" connectable="0" parent="e7" style="edgeLabel;html=1;resizable=0;fontSize=10;fontStyle=1;align=left;verticalAlign=bottom;labelBackgroundColor=none;fontFamily=Helvetica;fontColor=#000000;" value="No" vertex="1">
                     <mxGeometry relative="1" x="-1" as="geometry">
                         <mxPoint x="6" y="-3" as="offset"/>
                     </mxGeometry>
@@ -122,7 +122,7 @@
                 <mxCell id="e8" edge="1" parent="1" source="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=6;strokeWidth=1.5;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="n9">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="e8l" connectable="0" parent="e8" style="edgeLabel;html=1;resizable=0;fontSize=10;fontStyle=1;align=left;verticalAlign=top;labelBackgroundColor=none;fontFamily=Helvetica;fontColor=#000000;" value="No" vertex="1">
+                <mxCell id="e8l" connectable="0" parent="e8" style="edgeLabel;html=1;resizable=0;fontSize=10;fontStyle=1;align=left;verticalAlign=top;labelBackgroundColor=none;fontFamily=Helvetica;fontColor=#000000;" value="Yes" vertex="1">
                     <mxGeometry relative="1" x="-1" as="geometry">
                         <mxPoint x="5" y="3" as="offset"/>
                     </mxGeometry>
