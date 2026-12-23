@@ -1,0 +1,17 @@
+=== WEEKLY TIMETABLE - YEAR 2 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY            
+------------------------------------------------------------------------------------------------------
+09:00-10:00 SENG205-T A102    SENG201-L B202    -                 SENG203-T A102    SENG203-L B202    
+10:00-11:00 SENG205-T A102    SENG201-L B202    -                 SENG203-T A102    SENG203-L B202    
+11:00-12:00 SENG205-T A102    -                 -                 -                 -                 
+12:00-13:00 -                 -                 -                 -                 -                 
+13:00-14:00 -                 -                 SENG201-T A101    -                 -                 
+14:00-15:00 -                 -                 SENG201-T A101    -                 -                 
+15:00-16:00 -                 -                 SENG201-T A101    -                 -                 
+16:00-17:00 -                 -                 -                 -                 -                 
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-12:00  SENG205-T  Digital Logic Design           Dr. Mehmet Kaya      A102
+TUESDAY    09:00-11:00  SENG201-L  Data Structures                Dr. Ahmet Yilmaz     B202
+WEDNESDAY  13:00-16:00  SENG201-T  Data Structures                Dr. Ahmet Yilmaz     A101
+THURSDAY   09:00-11:00  SENG203-T  Object-Oriented Programming    Dr. Ayse Demir       A102
+FRIDAY     09:00-11:00  SENG203-L  Object-Oriented Programming    Dr. Ayse Demir       B202

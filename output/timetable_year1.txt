@@ -1,0 +1,16 @@
+=== WEEKLY TIMETABLE - YEAR 1 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY            
+------------------------------------------------------------------------------------------------------
+09:00-10:00 SENG101-T A101    SENG102-T A101    -                 -                 -                 
+10:00-11:00 SENG101-T A101    SENG102-T A101    -                 -                 -                 
+11:00-12:00 SENG101-T A101    SENG102-T A101    -                 -                 -                 
+12:00-13:00 -                 -                 -                 -                 -                 
+13:00-14:00 -                 -                 -                 -                 -                 
+14:00-15:00 -                 -                 -                 -                 -                 
+15:00-16:00 -                 -                 -                 -                 -                 
+16:00-17:00 -                 -                 -                 -                 -                 
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-12:00  SENG101-T  Introduction to Programming    Dr. Ahmet Yilmaz     A101
+TUESDAY    09:00-12:00  SENG102-T  Discrete Mathematics           Dr. Ayse Demir       A101
+
+Not scheduled for Year 1: SENG101-L (2 h), see option 5

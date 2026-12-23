@@ -53,7 +53,16 @@ Time slots are written as `DAY:START-END` (e.g. `MONDAY:09-12`); several slots a
 | 0 | Exit |
 
 ## Outputs
-To be added in a later version.
+Generated files are saved in `output/` (the folder is created if it does not exist, and older files are replaced):
+
+| File | Content | Menu option |
+| --- | --- | --- |
+| timetable_year1.txt ... timetable_year4.txt | Weekly timetable of each year group | 8 |
+| scheduled_sessions.csv | All scheduled sessions with day, time, instructor and room | 8 |
+| unscheduled_report.txt | Unscheduled sessions with their reasons, and soft constraint warnings | 8 |
+| classroom_request_SESSION.txt | Email draft to the Student Affairs Office for a session without a suitable room, e.g. classroom_request_SENG101-L.txt | 7 |
+
+The files in the repository were generated with the input files in `data/`.
 
 ## Repository Structure
     docs/requirements/   SRS versions
@@ -72,14 +81,17 @@ To be added in a later version.
 | Code v3 | code-v3 | 29.11.2026 | Initial automatic scheduling algorithm and conflict detection |
 | Code v4 | code-v4 | 02.12.2026 | Weekly timetable by year group, unscheduled sessions report and rule tests |
 | Code v5 | code-v5 | 13.12.2026 | Soft constraints, moving and removing assignments, list of all scheduled sessions |
+| Code v6 | code-v6 | 23.12.2026 | Classroom request emails, saving timetables and reports to files, more tests |
 
 ## Known Limitations
-- Options 7 and 8 still print "not implemented yet"; they are planned for Code v6.
+- The algorithm does not go back and move sessions it has already placed, so a session can stay unscheduled even if a valid timetable exists.
+- Changing the time of a fixed-time session is not possible with option 6; its request must be changed in `data/constraints.txt`.
 - If no place without a warning is found, the session is placed at the first valid place, not at the one with the fewest warnings.
 - A removed session can only be placed again by generating the timetable again (option 2), which also resets the other manual changes.
+- The number of warnings after option 2 can differ from the list under option 5: option 2 counts them while the sessions are being placed, option 5 checks the finished timetable.
 
 ## Documents
 - SRS: docs/requirements/
 - SDD: docs/design/
 - Test data and outputs: docs/testing/ (see docs/testing/README.md)
-- Test results: docs/testing/Test-Results.pdf (planned for Week 12)
+- Test results: docs/testing/Test-Results.pdf

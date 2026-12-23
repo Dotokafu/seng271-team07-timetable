@@ -1,0 +1,15 @@
+day,start,end,session,title,year,instructor,room
+MONDAY,09:00,12:00,SENG101-T,Introduction to Programming,1,Dr. Ahmet Yilmaz,A101
+MONDAY,09:00,12:00,SENG205-T,Digital Logic Design,2,Dr. Mehmet Kaya,A102
+MONDAY,09:00,11:00,SENG305-L,Operating Systems,3,Dr. Zeynep Celik,B202
+MONDAY,13:00,15:00,SENG302-T,Database Systems,3,Dr. Zeynep Celik,A102
+MONDAY,15:00,17:00,SENG302-L,Database Systems,3,Dr. Zeynep Celik,B202
+TUESDAY,09:00,12:00,SENG102-T,Discrete Mathematics,1,Dr. Ayse Demir,A101
+TUESDAY,09:00,11:00,SENG201-L,Data Structures,2,Dr. Ahmet Yilmaz,B202
+TUESDAY,09:00,11:00,SENG401-T,Computer Networks,4,Dr. Can Ozturk,A102
+WEDNESDAY,09:00,11:00,SENG401-L,Computer Networks,4,Dr. Can Ozturk,B202
+WEDNESDAY,13:00,16:00,SENG201-T,Data Structures,2,Dr. Ahmet Yilmaz,A101
+WEDNESDAY,13:00,16:00,SENG301-T,Software Engineering,3,Dr. Mehmet Kaya,A102
+THURSDAY,09:00,11:00,SENG203-T,Object-Oriented Programming,2,Dr. Ayse Demir,A102
+FRIDAY,09:00,11:00,SENG203-L,Object-Oriented Programming,2,Dr. Ayse Demir,B202
+FRIDAY,09:00,11:00,SENG403-T,Software Project Management,4,Dr. Can Ozturk,A102

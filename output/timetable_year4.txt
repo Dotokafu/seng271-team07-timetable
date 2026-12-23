@@ -1,0 +1,15 @@
+=== WEEKLY TIMETABLE - YEAR 4 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY            
+------------------------------------------------------------------------------------------------------
+09:00-10:00 -                 SENG401-T A102    SENG401-L B202    -                 SENG403-T A102    
+10:00-11:00 -                 SENG401-T A102    SENG401-L B202    -                 SENG403-T A102    
+11:00-12:00 -                 -                 -                 -                 -                 
+12:00-13:00 -                 -                 -                 -                 -                 
+13:00-14:00 -                 -                 -                 -                 -                 
+14:00-15:00 -                 -                 -                 -                 -                 
+15:00-16:00 -                 -                 -                 -                 -                 
+16:00-17:00 -                 -                 -                 -                 -                 
+------------------------------------------------------------------------------------------------------
+TUESDAY    09:00-11:00  SENG401-T  Computer Networks              Dr. Can Ozturk       A102
+WEDNESDAY  09:00-11:00  SENG401-L  Computer Networks              Dr. Can Ozturk       B202
+FRIDAY     09:00-11:00  SENG403-T  Software Project Management    Dr. Can Ozturk       A102

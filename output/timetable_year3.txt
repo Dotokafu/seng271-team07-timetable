@@ -1,0 +1,18 @@
+=== WEEKLY TIMETABLE - YEAR 3 ===
+Time        MONDAY            TUESDAY           WEDNESDAY         THURSDAY          FRIDAY            
+------------------------------------------------------------------------------------------------------
+09:00-10:00 SENG305-L B202    -                 -                 -                 -                 
+10:00-11:00 SENG305-L B202    -                 -                 -                 -                 
+11:00-12:00 -                 -                 -                 -                 -                 
+12:00-13:00 -                 -                 -                 -                 -                 
+13:00-14:00 SENG302-T A102    -                 SENG301-T A102    -                 -                 
+14:00-15:00 SENG302-T A102    -                 SENG301-T A102    -                 -                 
+15:00-16:00 SENG302-L B202    -                 SENG301-T A102    -                 -                 
+16:00-17:00 SENG302-L B202    -                 -                 -                 -                 
+------------------------------------------------------------------------------------------------------
+MONDAY     09:00-11:00  SENG305-L  Operating Systems              Dr. Zeynep Celik     B202
+MONDAY     13:00-15:00  SENG302-T  Database Systems               Dr. Zeynep Celik     A102
+MONDAY     15:00-17:00  SENG302-L  Database Systems               Dr. Zeynep Celik     B202
+WEDNESDAY  13:00-16:00  SENG301-T  Software Engineering           Dr. Mehmet Kaya      A102
+
+Not scheduled for Year 3: SENG305-T (3 h), see option 5

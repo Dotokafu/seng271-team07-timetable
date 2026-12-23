@@ -1,0 +1,21 @@
+To: Student Affairs Office
+Subject: Classroom Request for SENG101-L (Introduction to Programming)
+
+Dear Student Affairs Office,
+
+Our department needs an additional room for the following course session,
+which could not be scheduled with our current rooms:
+
+Course:          SENG101 - Introduction to Programming (SENG101-L)
+Year Group:      Year 1
+Instructor:      Dr. Ahmet Yilmaz
+Students:        70
+Required Room:   Laboratory (capacity >= 70)
+Duration:        2 hours
+Requested Time:  Wednesday, 09:00-11:00
+Reason:          no laboratory with capacity >= 70 (HC-05)
+
+Could you please let us know if a suitable Laboratory is available at the requested time?
+
+Best regards,
+Department Course Timetable Coordinator

@@ -1,0 +1,13 @@
+=== UNSCHEDULED SESSIONS ===
+#   Session      Year  Hours  Students  Problem type  Reason
+1   SENG305-T    3     3      35        CONSTRAINT    Fixed time conflict: Instructor is unavailable at this time (HC-07)
+2   SENG101-L    1     2      70        NO ROOM       no laboratory with capacity >= 70 (HC-05)
+
+SENG305-T: blocked by a constraint. Please contact the coordinator to resolve it.
+SENG101-L: no suitable room. Use option 7 to generate a classroom request email.
+
+=== SOFT-CONSTRAINT WARNINGS ===
+[WARN] SC-01: SENG201-L is scheduled before SENG201-T.
+[WARN] SC-02: SENG201-L is placed outside Dr. Ahmet Yilmaz's preferred hours.
+[WARN] SC-03: Year 3 has a 2-hour gap on MONDAY.
+[WARN] SC-02: SENG305-L is placed outside Dr. Zeynep Celik's preferred hours.
