@@ -292,12 +292,12 @@ public class OutputWriter {
                 : "No conflict-free time slot available (to be determined)";
 
         StringBuilder sb = new StringBuilder();
-        sb.append("=== CLASSROOM REQUEST EMAIL DRAFT ===\n\n");
-        sb.append("To: Dean's Office / University Space Allocation Office\n");
+        sb.append("To: Student Affairs Office\n");
         sb.append("Subject: Classroom Request for ").append(session.getLabel())
                 .append(" (").append(course.getTitle()).append(")\n\n");
-        sb.append("Dear Space Allocation Office,\n\n");
-        sb.append("Our department needs an external room for the following course session that could not be scheduled with our current rooms:\n\n");
+        sb.append("Dear Student Affairs Office,\n\n");
+        sb.append("Our department needs an additional room for the following course session,\n");
+        sb.append("which could not be scheduled with our current rooms:\n\n");
         sb.append("Course:          ").append(course.getCode()).append(" - ").append(course.getTitle())
                 .append(" (").append(session.getLabel()).append(")\n");
         sb.append("Year Group:      Year ").append(course.getYearGroup()).append('\n');
@@ -305,7 +305,8 @@ public class OutputWriter {
         sb.append("Students:        ").append(course.getStudentCount()).append('\n');
         sb.append("Required Room:   ").append(roomType)
                 .append(" (capacity >= ").append(course.getStudentCount()).append(")\n");
-        sb.append("Duration:        ").append(session.getHours()).append(session.getHours() == 1 ? " hour\n" : " hours\n");
+        sb.append("Duration:        ").append(session.getHours())
+                .append(session.getHours() == 1 ? " hour\n" : " hours\n");
         sb.append("Requested Time:  ").append(requestedTime).append('\n');
         sb.append("Reason:          ").append(item.getReason()).append("\n\n");
         sb.append("Could you please let us know if a suitable ").append(roomType)

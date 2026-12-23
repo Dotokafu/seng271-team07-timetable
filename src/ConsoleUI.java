@@ -360,11 +360,13 @@ public class ConsoleUI {
         Session session = selected.getSession();
         TimeSlot suggested = scheduler.suggestSlot(session);
         String email = output.formatEmail(selected, suggested);
-        System.out.println();
-        System.out.print(email);
-        System.out.println();
-        String fileName = "classroom_request_" + session.getLabel() + ".txt";
-        saveFile(email, fileName);
+        System.out.println("\n=== EMAIL DRAFT ===\n");
+        System.out.println(email);
+        if (readYesNo("Save this email to a file? (y/n): ")) {
+            saveFile(email, "classroom_request_" + session.getLabel() + ".txt");
+        } else {
+            System.out.println("The email was not saved.");
+        }
         System.out.println();
         waitForEnter();
     }
