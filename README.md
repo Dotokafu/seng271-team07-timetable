@@ -28,7 +28,7 @@ The program reads the `data/` folder of the directory it is started from. To run
     java -cp ../../../out Main
 
 ## Input Files
-The application reads four files from the `data/` folder (formats are described in SRS v2, Section 5):
+The application reads four files from the `data/` folder (formats are described in SRS Final, Section 5):
 
 | File | Format | Fields |
 | --- | --- | --- |
@@ -89,9 +89,12 @@ The files in the repository were generated with the input files in `data/`.
 - If no place without a warning is found, the session is placed at the first valid place, not at the one with the fewest warnings.
 - A removed session can only be placed again by generating the timetable again (option 2), which also resets the other manual changes.
 - The number of warnings after option 2 can differ from the list under option 5: option 2 counts them while the sessions are being placed, option 5 checks the finished timetable.
+- The reason shown for an unscheduled session is one of the broken rules, so it is not always the main cause.
+- Fixed-time and fixed-room requests can only be MANDATORY. A PREFERRED one is skipped with a warning.
 
 ## Documents
-- SRS: docs/requirements/
-- SDD: docs/design/
+- SRS: docs/requirements/ (final version: SRS-final.pdf)
+- SDD: docs/design/ (final version: SDD-final.pdf)
+- Checkpoint reports: docs/checkpoints/
 - Test data and outputs: docs/testing/ (see docs/testing/README.md)
 - Test results: docs/testing/Test-Results.pdf
