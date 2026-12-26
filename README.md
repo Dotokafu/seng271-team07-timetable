@@ -82,6 +82,7 @@ The files in the repository were generated with the input files in `data/`.
 | Code v4 | code-v4 | 02.12.2026 | Weekly timetable by year group, unscheduled sessions report and rule tests |
 | Code v5 | code-v5 | 13.12.2026 | Soft constraints, moving and removing assignments, list of all scheduled sessions |
 | Code v6 | code-v6 | 23.12.2026 | Classroom request emails, saving timetables and reports to files, more tests |
+| Final | final | 27.12.2026 | Final report, updated test results and demo video |
 
 ## Known Limitations
 - The algorithm does not go back and move sessions it has already placed, so a session can stay unscheduled even if a valid timetable exists.
@@ -95,6 +96,7 @@ The files in the repository were generated with the input files in `data/`.
 ## Documents
 - SRS: docs/requirements/ (final version: SRS-final.pdf)
 - SDD: docs/design/ (final version: SDD-final.pdf)
-- Checkpoint reports: docs/checkpoints/
+- Checkpoint reports: docs/checkpoints/ (final report: Checkpoint-3-Report.pdf)
+- Demo video: [docs/demo-video.mp4](docs/demo-video.mp4)
 - Test data and outputs: docs/testing/ (see docs/testing/README.md)
 - Test results: docs/testing/Test-Results.pdf
